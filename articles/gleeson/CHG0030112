@@ -1,0 +1,70 @@
+(function executeRule(current, previous /*null when async*/) {
+
+    if (current.category.toString() !== 'Human Resources' ||
+        current.subcategory.toString() !== 'Resignations') {
+        return;
+    }
+
+    if (!current.isNewRecord() && !current.category.changes() && !current.subcategory.changes()) {
+        return;
+    }
+
+    var primaryUser = gs.getProperty('u.hr.resignation.primary_assignee', '').trim();
+    if (primaryUser) {
+        var primaryId = getActiveUserSysId(primaryUser);
+        if (primaryId) {
+            current.assigned_to = primaryId;
+        } else {
+            gs.warn('[HR resignation assignment] The configured primary assignee in ' +
+                'u.hr.resignation.primary_assignee could not be resolved to an active user.');
+        }
+    }
+
+    var listProp = gs.getProperty('u.hr.resignation.contributing_list', '');
+    if (listProp) {
+        var userTokens = listProp.split(',');
+        var resolvedIds = [];
+
+        for (var i = 0; i < userTokens.length; i++) {
+            var identifier = userTokens[i].trim();
+            if (!identifier) {
+                continue;
+            }
+
+            var uid = getActiveUserSysId(identifier);
+            if (uid) {
+                resolvedIds.push(uid);
+            } else {
+                gs.warn('[HR resignation assignment] Entry ' + (i + 1) + ' in ' +
+                    'u.hr.resignation.contributing_list could not be resolved to an active user.');
+            }
+        }
+
+        if (resolvedIds.length > 0) {
+            current.additional_assignee_list = mergeGlideList(current.additional_assignee_list.toString(), resolvedIds);
+            current.watch_list = mergeGlideList(current.watch_list.toString(), resolvedIds);
+        }
+    }
+
+    function getActiveUserSysId(identifier) {
+        if (!identifier) return null;
+        var grUser = new GlideRecord('sys_user');
+        grUser.addActiveQuery();
+        var qc = grUser.addQuery('user_name', identifier);
+        qc.addOrCondition('sys_id', identifier);
+        grUser.setLimit(1);
+        grUser.query();
+        return grUser.next() ? grUser.getUniqueValue() : null;
+    }
+
+    function mergeGlideList(existingStr, newIds) {
+        var arr = existingStr ? existingStr.split(',') : [];
+        for (var j = 0; j < newIds.length; j++) {
+            if (arr.indexOf(newIds[j]) === -1) {
+                arr.push(newIds[j]);
+            }
+        }
+        return arr.join(',');
+    }
+
+})(current, previous);
