@@ -1,0 +1,195 @@
+<div class="smith-it-banner" style="max-width: 900px; margin: 0 auto 20px; border-radius: 6px; overflow: hidden; font-family: 'Segoe UI', Verdana, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+  <div style="display: flex; justify-content: space-between; align-items: center; background-color: #f8f9fa; border-left: 6px solid #E21833; padding: 20px 24px;">
+    <div style="display: flex; align-items: center; gap: 18px;">
+      <img src="umd-formal-seal.png" alt="University of Maryland seal" width="64" height="64" style="object-fit: contain;">
+      <div>
+        <p style="margin: 0; font-size: 20pt; font-weight: 700; color: #111111; letter-spacing: -0.5px;">The Office of Smith IT</p>
+        <p style="margin: 4px 0 0; font-size: 11pt; font-style: italic; color: #555555; font-family: Georgia, serif;">Robert H. Smith School of Business</p>
+      </div>
+    </div>
+    <div style="text-align: right; font-size: 9.5pt; line-height: 1.4; color: #333333; border-left: 1px solid #ddd; padding-left: 18px;">
+      <p style="margin: 0; font-weight: bold;">Van Munching Hall</p>
+      <p style="margin: 0;">Suite 3520</p>
+      <p style="margin: 0;">301-405-2269</p>
+      <p style="margin: 0; color: #E21833; font-weight: 500;">helpme@rhsmith.umd.edu</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin: 0 auto; font-family: Verdana, Geneva, sans-serif; font-size: 12pt; color: #454545; line-height: 1.6;">
+  <header style="background: #ffffff; border-bottom: 4px solid #ffc845; border-left: 6px solid #ba182e; padding: 18px 24px; margin-bottom: 20px;">
+    <p style="margin: 0 0 6px; color: #ba182e; font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Knowledge base procedure</p>
+    <h1 style="margin: 0; color: #000000; font-size: 22pt; line-height: 1.2;">User Profile Management (<code style="font-size: 0.8em;">sys_user</code>)</h1>
+  </header>
+
+  <div style="background: #f7f7f7; border-left: 6px solid #ba182e; padding: 14px 18px; margin: 0 0 20px;">
+    <p style="margin: 0;"><strong>Audience:</strong> ServiceNow support personnel and junior system administrators</p>
+    <p style="margin: 4px 0 0;"><strong>Difficulty / Severity:</strong> Low to Medium</p>
+    <p style="margin: 4px 0 0;"><strong>Environment:</strong> Production (<code>prod</code>)</p>
+  </div>
+
+  <div style="background: #fff2f4; border-left: 5px solid #ba182e; padding: 14px 18px; margin: 0 0 24px;">
+    <p style="margin: 0;"><strong>Important:</strong> All user administration changes must be performed directly in Production. Do not capture user records or group memberships in Update Sets.</p>
+  </div>
+
+  <nav aria-label="Article contents" style="border: 1px solid #e6e6e6; padding: 16px 20px; margin-bottom: 24px;">
+    <p style="margin: 0 0 8px; color: #000000; font-size: 13pt; font-weight: 700;">In this article</p>
+    <ol style="margin: 0; padding-left: 22px;">
+      <li><a href="#overview" style="color: #ba182e; font-weight: 700; text-decoration: underline;">Overview and prerequisites</a></li>
+      <li><a href="#ldap" style="color: #ba182e; font-weight: 700; text-decoration: underline;">UMD LDAP integration and data integrity</a></li>
+      <li><a href="#create" style="color: #ba182e; font-weight: 700; text-decoration: underline;">Create user profile records</a></li>
+      <li><a href="#modify" style="color: #ba182e; font-weight: 700; text-decoration: underline;">Modify and deactivate user records</a></li>
+      <li><a href="#preferences" style="color: #ba182e; font-weight: 700; text-decoration: underline;">Apply user preferences</a></li>
+      <li><a href="#assignments" style="color: #ba182e; font-weight: 700; text-decoration: underline;">Manage group and role assignments</a></li>
+      <li><a href="#troubleshooting" style="color: #ba182e; font-weight: 700; text-decoration: underline;">Troubleshooting checklist</a></li>
+    </ol>
+  </nav>
+
+  <section id="overview" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">Overview and prerequisites</h2>
+    <p>This procedure covers creating, modifying, troubleshooting, and deactivating user profiles in the UMD ServiceNow instance.</p>
+    <h3 style="margin: 18px 0 8px; color: #000000; font-size: 13pt;">Required roles</h3>
+    <ul>
+      <li><strong><code>user_admin</code></strong>: Required to create and edit user records (<code>sys_user</code>) and manage group memberships (<code>sys_user_grmember</code>).</li>
+      <li><strong><code>admin</code></strong>: Required to assign elevated roles directly, configure system-level user preferences (<code>sys_user_preference</code>), or modify SSO/LDAP integration fields.</li>
+    </ul>
+  </section>
+
+  <section id="ldap" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">UMD LDAP integration and data integrity</h2>
+    <p>Most UMD faculty, staff, and student profiles are provisioned and updated automatically through the weekly UMD LDAP integration.</p>
+    <ul>
+      <li><strong>LDAP-governed fields:</strong> Fields mapped from UMD's directory, such as <em>First Name</em>, <em>Last Name</em>, <em>Email</em>, <em>Department</em>, <em>Manager</em>, and <em>Title</em>, are automatically overwritten during the weekly LDAP sync.</li>
+      <li><strong>Best practice:</strong> Do not manually edit LDAP-governed fields on active UMD personnel records. If a user's name, title, or department is incorrect, instruct the user to update it through UMD's central identity or HR system so the correction persists across future syncs.</li>
+      <li><strong>Manual overrides:</strong> Manually create or edit profiles only for non-LDAP entities, such as external vendors, contractors, or integration service accounts, or for urgent preboarding requests before the weekly sync.</li>
+    </ul>
+  </section>
+
+  <section id="create" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">Create user profile records</h2>
+    <p>Before creating a new profile, search the <strong>Users (<code>sys_user</code>)</strong> table by both <strong>User ID</strong> (UMD Directory ID) and <strong>Email</strong>. Confirm that an existing or inactive record does not already exist.</p>
+    <ol>
+      <li>Navigate to <strong>User Administration &gt; Users</strong>, then select <strong>New</strong>.</li>
+      <li>Populate the required identification fields:
+        <ul>
+          <li><strong>User ID:</strong> Enter the user's UMD Directory ID for UMD personnel or the designated username for a non-LDAP account.</li>
+          <li><strong>First Name / Last Name:</strong> Enter the user's full name.</li>
+          <li><strong>Email:</strong> Enter the user's primary <code>@umd.edu</code> address or vendor email address.</li>
+        </ul>
+      </li>
+      <li>Configure authentication and status fields:
+        <ul>
+          <li><strong>Active:</strong> Select <code>true</code>.</li>
+          <li><strong>SSO Source:</strong> Enter the exact UMD LDAP distinguished name string using the user's Directory ID:
+            <pre style="background: #f7f7f7; border-left: 4px solid #ffc845; padding: 12px 14px; overflow-x: auto;"><code>ldap:uid=&lt;directory_id&gt;,ou=people,dc=umd,dc=edu</code></pre>
+            <p style="margin: 6px 0 0;"><em>Example:</em> <code>ldap:uid=jdoe12,ou=people,dc=umd,dc=edu</code>. Leave this field blank only for local or service accounts.</p>
+          </li>
+          <li><strong>Web service access only / Internal Integration User:</strong> Select these fields only when creating a non-human API or integration service account.</li>
+        </ul>
+      </li>
+      <li>Select <strong>Submit</strong>.</li>
+    </ol>
+  </section>
+
+  <section id="modify" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">Modify and deactivate user records</h2>
+    <h3 style="margin: 18px 0 8px; color: #000000; font-size: 13pt;">Update an existing profile</h3>
+    <ol>
+      <li>Navigate to <strong>User Administration &gt; Users</strong>, then open the target record.</li>
+      <li>Update non-LDAP fields as needed, such as <em>Time zone</em>, <em>Date format</em>, or <em>SSO Source</em>.</li>
+      <li>If a user is locked out by failed local authentication attempts, clear <strong>Locked out</strong>, then select <strong>Update</strong>.</li>
+    </ol>
+
+    <h3 style="margin: 18px 0 8px; color: #000000; font-size: 13pt;">Offboard or deactivate a user</h3>
+    <div style="background: #fff2f4; border-left: 5px solid #ba182e; padding: 14px 18px; margin: 12px 0;">
+      <p style="margin: 0;"><strong>CRITICAL:</strong> Never delete user records from ServiceNow. Deleting a <code>sys_user</code> record breaks historical references on incidents, requests, and audit logs.</p>
+    </div>
+    <p>When offboarding a user or resolving a duplicate account:</p>
+    <ol>
+      <li>Open the user record in <strong>User Administration &gt; Users</strong>.</li>
+      <li>Clear <strong>Active</strong> (<code>false</code>).</li>
+      <li>Select <strong>Locked out</strong> (<code>true</code>).</li>
+      <li>Scroll to the <strong>Groups</strong> and <strong>Roles</strong> related lists, then remove all group memberships and direct roles to reclaim paid fulfiller licenses.</li>
+      <li>Select <strong>Update</strong>.</li>
+    </ol>
+    <p><em>For returning personnel or rehires, locate the existing inactive record, select <strong>Active</strong>, clear <strong>Locked out</strong>, verify that <strong>SSO Source</strong> matches <code>ldap:uid=&lt;directory_id&gt;,ou=people,dc=umd,dc=edu</code>, and reassign the appropriate groups.</em></p>
+  </section>
+
+  <section id="preferences" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">Apply user preferences</h2>
+    <p>User preferences control individual UI behaviors, including landing pages. By default, fulfillers are routed to the standard platform view unless they are configured to use the <strong>Smith IT Workspace</strong>.</p>
+    <p>To redirect an employee to the Smith IT Workspace upon login:</p>
+    <ol>
+      <li>Navigate to <strong>User Administration &gt; User Preferences</strong>.</li>
+      <li>Select <strong>New</strong>, or locate the existing <code>my_home_navigation_page</code> record if updating.</li>
+      <li>Populate the fields with these values:
+        <ul>
+          <li><strong>Name:</strong> <code>my_home_navigation_page</code></li>
+          <li><strong>User:</strong> Select the target employee's user profile.</li>
+          <li><strong>Type:</strong> <code>string</code></li>
+          <li><strong>Value:</strong> <code>https://umdrhsmithlive.service-now.com/now/usiw/home</code></li>
+          <li><strong>System:</strong> Leave clear (<code>false</code>) so the preference applies only to the specified user.</li>
+        </ul>
+      </li>
+      <li>Select <strong>Submit</strong>.</li>
+    </ol>
+  </section>
+
+  <section id="assignments" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">Manage group and role assignments</h2>
+    <h3 style="margin: 18px 0 8px; color: #000000; font-size: 13pt;">Modify group assignments</h3>
+    <p>Groups control task routing and system permissions. Adding a user to a fulfiller group may consume a paid ServiceNow license. Confirm that the ticket contains documented manager or service-owner approval before proceeding.</p>
+    <ol>
+      <li>Open the user's record in <strong>User Administration &gt; Users</strong>.</li>
+      <li>Scroll to the <strong>Groups</strong> related list, then select <strong>Edit...</strong></li>
+      <li>Move the required groups from the <strong>Collection</strong> list on the left to the <strong>Groups</strong> list on the right.</li>
+      <li>Select <strong>Save</strong>.</li>
+    </ol>
+
+    <h3 style="margin: 18px 0 8px; color: #000000; font-size: 13pt;">Modify role assignments</h3>
+    <div style="background: #fff2f4; border-left: 5px solid #ba182e; padding: 14px 18px; margin: 12px 0;">
+      <p style="margin: 0;"><strong>Governance standard:</strong> Always rely on <strong>group role inheritance</strong> rather than assigning individual roles directly to a user profile.</p>
+    </div>
+    <p>Assigning roles directly to <code>sys_user</code> records creates orphaned permissions that are easily missed during audits, offboarding, or department transfers. This can lead to security gaps and unnecessary license use.</p>
+    <ol>
+      <li>Do not add roles directly through the <strong>Roles</strong> related list on a user profile unless completing an approved, documented exception.</li>
+      <li>Identify the group that grants the required role. For example, adding a user to a Smith IT support group may automatically grant <code>itil</code> and workspace access.</li>
+      <li>Add the user to that group using the group assignment procedure above.</li>
+    </ol>
+  </section>
+
+  <section id="troubleshooting" style="margin-bottom: 28px;">
+    <h2 style="margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e6e6e6; color: #454545; font-size: 16pt;">Quick troubleshooting checklist</h2>
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #e6e6e6;">
+      <thead>
+        <tr>
+          <th scope="col" style="border: 1px solid #e6e6e6; background: #454545; color: #ffffff; padding: 10px; text-align: left;">Symptom</th>
+          <th scope="col" style="border: 1px solid #e6e6e6; background: #454545; color: #ffffff; padding: 10px; text-align: left;">Likely cause</th>
+          <th scope="col" style="border: 1px solid #e6e6e6; background: #454545; color: #ffffff; padding: 10px; text-align: left;">Resolution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;"><strong>User cannot log in through UMD SSO</strong></td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">Missing or malformed <code>SSO Source</code>, or mismatched <code>User ID</code></td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">Verify that <code>User ID</code> matches the user's exact UMD Directory ID, <code>Active</code> is selected, <code>Locked out</code> is clear, and <code>SSO Source</code> matches <code>ldap:uid=&lt;directory_id&gt;,ou=people,dc=umd,dc=edu</code>.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;"><strong>User has two profiles</strong></td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">A manual profile was created before the weekly LDAP import ran</td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">Identify the record that matches the user's primary UMD Directory ID and active LDAP sync. Move active tickets and groups to the LDAP-synced record, then deactivate the duplicate.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;"><strong>User lands on the wrong homepage</strong></td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">Missing or conflicting <code>my_home_navigation_page</code> preference</td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">Navigate to <strong>User Administration &gt; User Preferences</strong>. Verify that <code>my_home_navigation_page</code> is set to <code>https://umdrhsmithlive.service-now.com/now/usiw/home</code>.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;"><strong>User needs approvals routed while on leave</strong></td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">A delegate is not configured</td>
+          <td style="border: 1px solid #e6e6e6; padding: 10px;">Open the user's profile, scroll to the <strong>Delegates</strong> related list, select <strong>New</strong>, and assign a designated backup with start and end dates.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
