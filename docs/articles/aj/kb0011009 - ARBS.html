@@ -1,0 +1,71 @@
+<div class="smith-it-banner" style="max-width: 800px; margin: 0 auto 20px; border-radius: 4px; overflow: hidden; font-family: Verdana, sans-serif;">
+<div style="display: flex; justify-content: space-between; align-items: center; background-color: #f1f1f1; border-left: 6px solid #E21833; padding: 16px 24px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+<div style="display: flex; align-items: center; gap: 16px;"><img src="umd-formal-seal.png" alt="UMD Seal" width="64" height="64">
+<div>
+<p style="margin: 0; font-size: 20pt; font-weight: bold; color: #242424;">The Office of Smith IT</p>
+<p style="margin: 4px 0 0; font-size: 12pt; font-style: italic; color: #454545;">Robert H. Smith School of Business</p>
+</div>
+</div>
+<div style="text-align: right; font-size: 10pt; line-height: 1.2; color: #242424;">
+<p style="margin: 0;">Van Munching Hall</p>
+<p style="margin: 0;">Suite 3520</p>
+<p style="margin: 0;">301-405-2269</p>
+<p style="margin: 0;">helpme@rhsmith.umd.edu</p>
+</div>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="smith-body-wrapper" style="font-family: Verdana, Geneva, sans-serif; font-size: 12pt; color: #333333; line-height: 1.6; max-width: 800px; margin: 0 auto;">
+<h1 style="font-size: 18pt; color: #e21833; font-weight: bold; font-family: Verdana; margin: 20px 0 10px;">ServiceNow: Automated Reporting &amp; Backup System (ARBS)</h1>
+<p style="margin-top: 0; margin-bottom: 20pt; font-size: 11pt; font-style: italic; color: #666666;">Data Continuity Protocol &mdash; AMPSL Library Architecture</p>
+<hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+<div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #666; border-radius: 0 4px 4px 0; margin-bottom: 20px; font-size: 11pt;"><strong>Quick Links:</strong> <a style="color: #0056b3; text-decoration: none; margin-right: 15px;" href="#overview" rel="nofollow">Overview</a> <a style="color: #0056b3; text-decoration: none; margin-right: 15px;" href="#components" rel="nofollow">Core Components</a> <a style="color: #0056b3; text-decoration: none; margin-right: 15px;" href="#workflow" rel="nofollow">System Workflow</a> <a style="color: #0056b3; text-decoration: none; margin-right: 15px;" href="#use-cases" rel="nofollow">Disaster Recovery Use Cases</a> <a style="color: #0056b3; text-decoration: none;" href="#changelog" rel="nofollow">Changelog</a></div>
+<h2 id="overview" style="font-size: 14pt; color: #454545; font-weight: bold; font-family: Verdana; margin: 24px 0 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px;">Overview</h2>
+<p style="margin-bottom: 15pt;">An Automated Reporting and Backup System (ARBS) has been established to maintain redundant, up-to-date copies of the Asset Management, Procurement, and Software Licensing (AMPSL) libraries. This business-continuity framework is designed to mitigate risks associated with catastrophic failures at the primary ITSM enterprise tier. While currently configured for AMPSL, this pipeline architecture can be scaled and adapted to any ServiceNow data library maintaining strict retention or recovery requirements.</p>
+<h2 id="components" style="font-size: 14pt; color: #454545; font-weight: bold; font-family: Verdana; margin: 24px 0 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px;">Core Components</h2>
+<p style="margin-bottom: 10pt;">The backup ecosystem integrates three distinct foundational databases with an automated export-and-ingest framework:</p>
+<ul style="padding-left: 20px; line-height: 1.8; margin-bottom: 15pt;">
+<li><strong>Asset Management Database:</strong> Core hardware life-cycle tracking registries.</li>
+<li><strong>Procurement Database:</strong> Purchasing logs, vendor acquisition tables, and financial workflows.</li>
+<li><strong>Software Contracts Licensing Database:</strong> Active seats, software keys, and enterprise compliance contracts.</li>
+<li><strong>ARBS Framework Pipeline:</strong>
+<ul style="padding-left: 20px; margin-top: 5px; list-style-type: circle;">
+<li>Custom reporting queries built within ServiceNow.</li>
+<li>Scheduled system data export routines to an automated email routing matrix.</li>
+<li>A unified Google Workspace Apps Script engine managing attachment ingestion, date-stamped naming, automated 7-day retention cleanup, and Google Drive synchronization.</li>
+</ul>
+</li>
+</ul>
+<h2 id="workflow" style="font-size: 14pt; color: #454545; font-weight: bold; font-family: Verdana; margin: 24px 0 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px;">How Does the ARBS Work?</h2>
+<p style="margin-bottom: 15pt;">The synchronization pipeline triggers daily to execute a multi-tier programmatic compliance cycle:</p>
+<ol style="padding-left: 20px; line-height: 1.8; margin-bottom: 15pt;">
+<li style="margin-bottom: 8px;"><strong>Daily Automated Trigger:</strong> Every evening at <strong>11:00 PM EST</strong>, ServiceNow executes localized reporting queries targeting each of the primary configuration databases.</li>
+<li style="margin-bottom: 8px;"><strong>Email Export Phase:</strong> The system compiles the active data snapshots into flat spreadsheet formats (<span style="font-family: monospace;">.xlsx</span>/<span style="font-family: monospace;">.csv</span>) and relays them via system mail to <a style="color: #0056b3; text-decoration: none;" href="mailto:arivera4@umd.edu" rel="nofollow">AJ Lintag Rivera</a> utilizing strict, string-matched subject line parameters:
+<ul style="padding-left: 20px; margin-top: 5px; list-style-type: square; font-family: monospace;">
+<li>ABU - Assets</li>
+<li>ABU - Procurement</li>
+<li>ABU - Software Contracts</li>
+</ul>
+</li>
+<li style="margin-bottom: 8px;"><strong>API Ingestion &amp; Retention Trigger:</strong> Between <strong>12:00 AM and 1:00 AM EST</strong>, a consolidated Google Workspace Apps Script job activates via a timed daily trigger. The script scans incoming mail from the past 7 days matching the standardized subject strings, skips duplicates, and automatically purges backup files older than 7 days to maintain a rolling weekly archive.</li>
+<li style="margin-bottom: 8px;"><strong>File Scrubbing &amp; Secure Cloud Commit:</strong> The script engine programmatically isolates the target email attachments, appends each message's delivery date (<span style="font-family: monospace;">-MMDDYYYY</span>), bypasses email bodies, and routes the outputs to dedicated root directories on Google Drive:
+<ul style="padding-left: 20px; margin-top: 5px; list-style-type: circle;">
+<li>&#128193; <a style="color: #0056b3; text-decoration: none; font-weight: bold;" href="https://drive.google.com/open?id=18c3K3kfHWKyZTcdr5NzS25JuYXhhbdoX" rel="nofollow">Asset Management Backup Directory</a></li>
+<li>&#128193; <a style="color: #0056b3; text-decoration: none; font-weight: bold;" href="https://drive.google.com/open?id=1KYEMBvYgjxWKBh4SpobGwAIVNxnNYtvO" rel="nofollow">Procurement Backup Directory</a></li>
+<li>&#128193; <a style="color: #0056b3; text-decoration: none; font-weight: bold;" href="https://drive.google.com/open?id=1CKiFzJRPaLNU2Pfid2fMGNLOaUqCRNLt" rel="nofollow">Software Licensing and Contracts Directory</a></li>
+</ul>
+</li>
+</ol>
+<h2 id="use-cases" style="font-size: 14pt; color: #454545; font-weight: bold; font-family: Verdana; margin: 24px 0 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px;">What Can These Dataset Backups Be Used For?</h2>
+<p style="margin-bottom: 12pt;">The exported backup tables are explicitly mapped to preserve 100% column parity with the live system instance database schemas. This mirrors all active database attributes, making the files completely portable and ready for instant system operational initialization.</p>
+<div style="background-color: #fff5f5; border: 1px solid #f5c6cb; border-left: 5px solid #d9534f; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+<h3 style="font-size: 11pt; color: #a94442; margin: 0 0 8px 0; font-weight: bold; font-family: Verdana;">&#128680; Critical Disaster Recovery Protocol</h3>
+<p style="margin: 0; font-size: 11pt; line-height: 1.5; color: #333;">In the event of an extended enterprise ITSM platform outage or total cloud system failure, the Office of Smith IT can utilize these synchronized baseline datasets to continue logistical and operational procurement fulfillment manually. Furthermore, these flat-file sets can be processed via automated data import transformers to completely seed a restored or secondary ServiceNow instance environment without loss of historic lifecycle tracking data.</p>
+</div>
+<h2 id="changelog" style="font-size: 14pt; color: #454545; font-weight: bold; font-family: Verdana; margin: 24px 0 12px; border-bottom: 1px solid #ddd; padding-bottom: 4px;">Changelog</h2>
+<ul style="padding-left: 20px; line-height: 1.8; margin-bottom: 15pt;">
+<li><strong>December 8, 2026:</strong> Consolidated three standalone Apps Script projects into a single unified ingestion script; bounded Gmail searches to the past 7 days using original email timestamps for file naming; implemented automated 7-day rolling retention cleanup (moving older backups to Google Drive Trash); corrected the Software Contracts subject-line parameter and overnight trigger window; and repaired icon encoding.</li>
+</ul>
+<hr style="border: 0; border-top: 1px solid #ddd; margin: 20px 0;">
+<p style="font-size: 10pt; color: #777; font-style: italic; margin-bottom: 10pt;">This documentation is provisional and subject to iterative architectural updates as cloud storage scripts evolve.</p>
+</div>

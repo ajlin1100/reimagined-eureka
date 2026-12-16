@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Bible: ServiceNow Incident Duplicate Prevention &amp; Parent-Child Resolution</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0d6efd;
+      --accent-dark: #0a4eb8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 28px 24px 64px;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .toc {
+      position: sticky;
+      top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li {
+      margin-bottom: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Main Document Container */
+    .doc {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 36px 40px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .badge.status {
+      background: #10b981;
+      color: #06281e;
+      border-color: transparent;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-header .lead {
+      margin: 0 0 20px;
+      color: #cbd5e1;
+      font-size: 16px;
+      max-width: 78ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: #93c5fd;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .meta-item span {
+      color: #f1f5f9;
+    }
+
+    .doc-body {
+      padding: 36px 40px 44px;
+    }
+
+    section {
+      scroll-margin-top: 24px;
+      margin-bottom: 36px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 21px;
+      line-height: 1.3;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.35;
+      margin: 22px 0 10px;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      color: var(--text-secondary);
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: #d97706;
+      color: var(--warn-text);
+    }
+
+    .callout strong {
+      color: inherit;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .principle-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .principle-card .num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .principle-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .principle-card p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin: 14px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid #0f172a;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg-subtle);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tc-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .status-box {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Code blocks */
+    pre {
+      background: var(--bg-code);
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+      border: 1px solid #1e293b;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: inherit;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .phase-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+    }
+
+    .phase-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    .phase-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .doc-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 40px;
+      }
+      .toc {
+        position: static;
+      }
+      .doc-header, .doc-body {
+        padding: 24px 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toc {
+        display: none;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+        max-width: none;
+      }
+      .doc {
+        box-shadow: none;
+        border: none;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Project Bible Contents</div>
+      <ul class="toc-list">
+        <li><a href="#sec-1">1. Objective &amp; Principles</a></li>
+        <li><a href="#sec-2">2. Architecture Overview</a></li>
+        <li><a href="#sec-3">3. Workstream 1: Intake Guard</a></li>
+        <li><a href="#sec-4">4. Workstream 2: Resolution</a></li>
+        <li><a href="#sec-5">5. Workstream 3: Sync &amp; Mail</a></li>
+        <li><a href="#sec-6">6. Agent Runbook</a></li>
+        <li><a href="#sec-7">7. Sub-Prod Test Matrix</a></li>
+        <li><a href="#sec-8">8. Implementation Roadmap</a></li>
+        <li><a href="#sec-9">9. Open Decisions</a></li>
+      </ul>
+    </nav>
+
+    <main class="doc">
+      <header class="doc-header">
+        <div class="badge-row">
+          <span class="badge status">Final Blueprint</span>
+          <span class="badge">ServiceNow ITSM</span>
+          <span class="badge">Configurable Workspace &amp; SOW</span>
+          <span class="badge">Archive Edition</span>
+        </div>
+        <h1>Incident Duplicate Prevention &amp; Parent-Child Resolution</h1>
+        <p class="lead">
+          Consolidated engineering and operational blueprint favoring Parent-Child referencing (<code>parent_incident</code>)
+          and lightweight source prevention over destructive record merging—preserving audit trails, SLA integrity,
+          inbound email history, and notification hygiene.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <strong>Target Platform</strong>
+            <span>ServiceNow (<code>incident</code>, Declarative Actions, Script Includes, BRs, Portal)</span>
+          </div>
+          <div class="meta-item">
+            <strong>Core Resolution Pattern</strong>
+            <span>Form Declarative Action + <code>g_modal.showFields</code> + <code>IncidentDuplicateHelper</code></span>
+          </div>
+          <div class="meta-item">
+            <strong>Archive Date</strong>
+            <span>December 16, 2026</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="doc-body">
+        <section id="sec-1">
+          <h2>1. Objective &amp; Design Principles</h2>
+          <p>
+            <strong>Problem Statement:</strong> Duplicate Incident (<code>INC</code>) records enter the queue periodically
+            when callers multi-click Submit on intake forms or send repeated/follow-up emails that bypass correlation.
+          </p>
+          <p>
+            <strong>Explicit Non-Goal:</strong> Do not delete, purge, or overwrite duplicate Incident records.
+          </p>
+
+          <div class="principles-grid">
+            <div class="principle-card">
+              <span class="num">PRINCIPLE 01</span>
+              <h3>Auditability First</h3>
+              <p>Keep both records so arrival timestamps, caller context, and activity histories remain completely traceable.</p>
+            </div>
+            <div class="principle-card">
+              <span class="num">PRINCIPLE 02</span>
+              <h3>SLA &amp; Notification Safety</h3>
+              <p>Protect active SLAs on the primary ticket and suppress false resolution emails on duplicate closures.</p>
+            </div>
+            <div class="principle-card">
+              <span class="num">PRINCIPLE 03</span>
+              <h3>Low Agent Friction</h3>
+              <p>Turn multi-step parent linking, note copying, and closure into a streamlined modal and single action.</p>
+            </div>
+            <div class="principle-card">
+              <span class="num">PRINCIPLE 04</span>
+              <h3>Shared Server Logic</h3>
+              <p>Centralize duplicate resolution inside a reusable Script Include so Workspace and classic UIs never drift.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-2">
+          <h2>2. Architecture Overview</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Mechanism</th>
+                  <th>Purpose</th>
+                  <th>Key Risk to Watch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Intake Prevention</strong></td>
+                  <td>Submit button lock (<code>isSubmitting</code>) + Inbound email check / <code>Before Insert</code> guard</td>
+                  <td>Stop accidental double-submits and rapid duplicate email tickets at creation</td>
+                  <td>Over-blocking legitimate separate incidents with similar subjects</td>
+                </tr>
+                <tr>
+                  <td><strong>Workspace Resolution</strong></td>
+                  <td>Form Declarative Action (<code>onClick(g_form)</code> + <code>g_modal.showFields</code>)</td>
+                  <td>Prompt for parent incident in Configurable Workspace / SOW without UI16 globals</td>
+                  <td>Missing <code>caller_id</code>, self-selection, or unconfigured workspace action bar layout</td>
+                </tr>
+                <tr>
+                  <td><strong>Shared Server Logic</strong></td>
+                  <td><code>IncidentDuplicateHelper</code> Script Include</td>
+                  <td>Validate parent, copy unique description &amp; attachments to parent work notes, set <em>Duplicate</em> close code, and update state</td>
+                  <td>Instance-specific state/close code values or mandatory closure fields</td>
+                </tr>
+                <tr>
+                  <td><strong>Lifecycle Sync</strong></td>
+                  <td>Out-of-the-box <code>Update Child Incidents</code> rule + notification suppression</td>
+                  <td>Cascade parent resolution cleanly and block false duplicate closure emails</td>
+                  <td>Outbound resolution emails firing on <em>Duplicate</em> closures or conflicting state rules</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-3">
+          <h2>3. Workstream 1: Intake Prevention</h2>
+
+          <h3>A. Multi-Click Protection (Record Producers &amp; Service Portal)</h3>
+          <p>
+            Prevent duplicate <code>insert</code> calls when users click Submit repeatedly before navigation or confirmation
+            completes, while ensuring errors unlock the button cleanly so users can retry.
+          </p>
+          <pre><code>// Service Portal Widget Client Controller
+api.controller = function($scope) {
+  var c = this;
+  c.isSubmitting = false;
+
+  c.submitIncident = function() {
+    if (c.isSubmitting) {
+      return;
+    }
+    if (!c.data.short_description || !c.data.short_description.trim()) {
+      spUtil.addErrorMessage('Please enter a short description before submitting.');
+      return;
+    }
+
+    c.isSubmitting = true;
+    c.server.update().then(function(response) {
+      if (!response || response.hasError) {
+        c.isSubmitting = false;
+        spUtil.addErrorMessage('Unable to submit your incident. Please try again.');
+        return;
+      }
+      if (response.redirectUrl) {
+        top.location.href = response.redirectUrl;
+      }
+    }, function() {
+      c.isSubmitting = false;
+      spUtil.addErrorMessage('A network error occurred. Please try again.');
+    });
+  };
+};</code></pre>
+          <pre><code>&lt;!-- Widget HTML --&gt;
+&lt;button
+  type="button"
+  class="btn btn-primary"
+  ng-disabled="c.isSubmitting"
+  ng-click="c.submitIncident()"&gt;
+  &lt;span ng-if="!c.isSubmitting"&gt;Submit Incident&lt;/span&gt;
+  &lt;span ng-if="c.isSubmitting"&gt;Submitting...&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+
+          <h3>B. Inbound Email &amp; Rapid Duplicate Guard (<code>Before Insert</code> Business Rule)</h3>
+          <p>
+            Audit Inbound Email Actions for watermark and reply correlation, and pair them with a scoped
+            <code>Before Insert</code> Business Rule on <code>incident</code> that appends rapid matching duplicates
+            to the existing ticket's <strong>Work Notes</strong> and aborts creation.
+          </p>
+          <div class="callout warn">
+            <strong>Caution:</strong> Scope the time window tightly (e.g., 10 minutes) and verify against inbound email
+            flows in sub-production before rollout so distinct issues are not accidentally aborted.
+          </div>
+          <pre><code>// Business Rule: incident (When: before, Insert: true)
+(function executeRule(current, previous /*null when async*/) {
+  var callerId = current.getValue('caller_id');
+  var shortDesc = (current.getValue('short_description') || '').trim();
+
+  if (!callerId || !shortDesc) {
+    return;
+  }
+
+  var windowMinutes = 10;
+  var gdt = new GlideDateTime();
+  gdt.addSeconds(-(windowMinutes * 60));
+
+  var dupInc = new GlideRecord('incident');
+  dupInc.addActiveQuery();
+  dupInc.addQuery('caller_id', callerId);
+  dupInc.addQuery('short_description', shortDesc);
+  dupInc.addQuery('sys_created_on', '>=', gdt.getDisplayValue());
+  dupInc.orderByDesc('sys_created_on');
+  dupInc.setLimit(1);
+  dupInc.query();
+
+  if (dupInc.next()) {
+    var incomingDetails = (current.getValue('description') || current.getValue('comments') || '').trim();
+    var noteBody = 'Duplicate intake detected and blocked at creation.
+' +
+      'Matched Short Description: ' + shortDesc;
+
+    if (incomingDetails) {
+      noteBody += '
+
+Additional Details:
+' + incomingDetails;
+    }
+
+    dupInc.work_notes = noteBody;
+    dupInc.update();
+
+    gs.addInfoMessage(
+      gs.getMessage('Duplicate intake detected; details were added to existing Incident {0}.', [dupInc.getValue('number')])
+    );
+    current.setAbortAction(true);
+  }
+})(current, previous);</code></pre>
+        </section>
+
+        <section id="sec-4">
+          <h2>4. Workstream 2: Parent-Child Resolution ("Close as Duplicate")</h2>
+
+          <h3>A. Data &amp; Field Behavior</h3>
+          <ul>
+            <li><strong>Parent Link:</strong> Populate <code>parent_incident</code> on the duplicate Incident pointing to the authoritative primary Incident.</li>
+            <li><strong>Resolution Classification:</strong> Set a dedicated resolution code (such as <em>Duplicate</em>) and transition <code>state</code> (such as <em>Resolved</em>, <code>6</code> in standard ITSM—confirm your instance's dictionary/choice values).</li>
+          </ul>
+
+          <h3>B. Form Declarative Action (<code>g_modal.showFields</code>)</h3>
+          <p>
+            Configure a <strong>Form Declarative Action</strong> (<code>sys_declarative_action_assignment</code> for Form) on
+            <code>incident</code> (e.g., <code>u_close_as_duplicate_da</code>), add it to the workspace Action Bar layout,
+            and scope its condition to active records (<code>current.active == true</code>).
+          </p>
+          <pre><code>// Declarative Action Client Script: function onClick(g_form)
+function onClick(g_form) {
+  var callerId = g_form.getValue('caller_id');
+  var currentSysId = g_form.getUniqueValue();
+
+  if (!callerId) {
+    g_form.addErrorMessage('A Caller must be populated before closing as a duplicate.');
+    return;
+  }
+
+  g_modal.showFields({
+    title: getMessage('Select Parent Incident'),
+    size: 'md',
+    fields: [
+      {
+        type: 'reference',
+        name: 'parent_incident',
+        label: getMessage('Parent Incident'),
+        reference: 'incident',
+        referringTable: 'incident',
+        referringRecordId: currentSysId,
+        mandatory: true
+      }
+    ]
+  }).then(function(fieldValues) {
+    var updated = fieldValues &amp;&amp; fieldValues.updatedFields ? fieldValues.updatedFields : [];
+    if (!updated.length || !updated[0].value) {
+      return;
+    }
+
+    var parentSysId = updated[0].value;
+    if (parentSysId === currentSysId) {
+      g_form.addErrorMessage('Please select a different Parent Incident.');
+      return;
+    }
+
+    g_form.setValue('parent_incident', parentSysId);
+    g_form.submit(g_form.getActionName());
+  });
+}</code></pre>
+
+          <h3>C. Shared Server Script Include (<code>IncidentDuplicateHelper</code>)</h3>
+          <p>
+            Centralize parent validation, work-note context transfer, attachment copying, and duplicate closure inside
+            <code>IncidentDuplicateHelper</code> so both the Form Declarative Action and any classic UI Action invoke the
+            exact same server logic.
+          </p>
+          <pre><code>// Script Include: IncidentDuplicateHelper
+var IncidentDuplicateHelper = Class.create();
+IncidentDuplicateHelper.prototype = {
+  initialize: function() {
+    // Verify against your instance's Incident dictionary choices
+    this.DUPLICATE_CLOSE_CODE = 'duplicate';
+    this.RESOLVED_STATE = 6;
+  },
+
+  closeAsDuplicate: function(currentInc, actionObj) {
+    if (!currentInc || !currentInc.isValidRecord()) {
+      return this._fail(currentInc, 'Current Incident record is not valid.');
+    }
+
+    var parentSysId = currentInc.getValue('parent_incident');
+    if (!parentSysId) {
+      return this._fail(currentInc, 'Please select a Parent Incident before closing as a duplicate.');
+    }
+
+    if (parentSysId === currentInc.getUniqueValue()) {
+      return this._fail(currentInc, 'An Incident cannot be set as its own Parent Incident.');
+    }
+
+    var parentInc = new GlideRecord('incident');
+    if (!parentInc.get(parentSysId) || !parentInc.isValidRecord()) {
+      return this._fail(currentInc, 'Selected Parent Incident could not be found.');
+    }
+
+    if (!parentInc.canRead() || !parentInc.canWrite()) {
+      return this._fail(currentInc, 'You do not have permission to update the selected Parent Incident.');
+    }
+
+    var dupNumber = currentInc.getDisplayValue('number') || currentInc.getValue('number');
+    var parentNumber = parentInc.getDisplayValue('number') || parentInc.getValue('number');
+
+    var workNoteLines = [
+      'Linked duplicate Incident ' + dupNumber + '.'
+    ];
+
+    var dupDesc = (currentInc.getValue('description') || '').trim();
+    var parentDesc = (parentInc.getValue('description') || '').trim();
+
+    if (dupDesc &amp;&amp; dupDesc !== parentDesc) {
+      workNoteLines.push('');
+      workNoteLines.push('Duplicate Description:');
+      workNoteLines.push(dupDesc);
+    }
+
+    parentInc.work_notes = workNoteLines.join('
+');
+    if (!parentInc.update()) {
+      return this._fail(currentInc, 'Unable to update Parent Incident ' + parentNumber + ' with duplicate notes.');
+    }
+
+    var attCopier = new GlideSysAttachment();
+    attCopier.copy('incident', currentInc.getUniqueValue(), 'incident', parentSysId);
+
+    currentInc.setValue('parent_incident', parentSysId);
+    currentInc.setValue('close_code', this.DUPLICATE_CLOSE_CODE);
+    currentInc.setValue('close_notes', 'Closed as duplicate of ' + parentNumber + '.');
+    currentInc.setValue('state', this.RESOLVED_STATE);
+
+    if (!currentInc.update()) {
+      return this._fail(currentInc, 'Unable to update duplicate Incident ' + dupNumber + ' state.');
+    }
+
+    var successMsg = gs.getMessage('Incident {0} closed as duplicate of {1}.', [dupNumber, parentNumber]);
+    gs.addInfoMessage(successMsg);
+
+    if (actionObj &amp;&amp; typeof actionObj.openGlideRecord === 'function') {
+      actionObj.openGlideRecord(parentInc);
+    }
+
+    return {
+      success: true,
+      parentRecord: parentInc,
+      message: successMsg
+    };
+  },
+
+  _fail: function(currentInc, errorMessage) {
+    var localizedError = gs.getMessage(errorMessage);
+    gs.addErrorMessage(localizedError);
+    if (currentInc &amp;&amp; typeof currentInc.setAbortAction === 'function') {
+      currentInc.setAbortAction(true);
+    }
+    return {
+      success: false,
+      parentRecord: null,
+      message: localizedError
+    };
+  },
+
+  type: 'IncidentDuplicateHelper'
+};</code></pre>
+          <pre><code>// Server execution call (Declarative Action server block or UI Action server block)
+(function executeServerAction(current, action) {
+  var helper = new IncidentDuplicateHelper();
+  helper.closeAsDuplicate(current, typeof action !== 'undefined' ? action : null);
+})(current, typeof action !== 'undefined' ? action : null);</code></pre>
+        </section>
+
+        <section id="sec-5">
+          <h2>5. Workstream 3: Lifecycle Sync &amp; Notification Hygiene</h2>
+          <ul>
+            <li>
+              <strong>Child Synchronization:</strong> Verify the out-of-the-box Business Rule
+              <code>Update Child Incidents</code> is active so resolving or closing the parent cascades cleanly to
+              linked duplicate child tickets.
+            </li>
+            <li>
+              <strong>Notification Suppression:</strong> Add a condition on outbound "Incident Resolved" notifications
+              excluding duplicate closures (for example, <code>close_code != duplicate</code> using your instance's exact
+              value) so callers are not confused while the primary ticket remains active.
+            </li>
+            <li>
+              <strong>Workspace Separation:</strong> Keep the <strong>Close as Duplicate</strong> Form Declarative Action
+              distinct from SOW's standard resolution modal flow so duplicate closures remain separated in reporting.
+            </li>
+          </ul>
+        </section>
+
+        <section id="sec-6">
+          <h2>6. Agent Runbook: Handling Duplicate Incidents</h2>
+          <ol>
+            <li>
+              <strong>Identify the Primary (Parent) Incident:</strong> Confirm which active <code>INC</code> for the same
+              caller is the authoritative primary ticket (typically the earliest open incident or the ticket already in
+              active investigation).
+            </li>
+            <li>
+              <strong>Trigger "Close as Duplicate":</strong> Click <strong>Close as Duplicate</strong> on the workspace Action
+              Bar (or form/menu), select the target Parent Incident in the <code>g_modal.showFields</code> modal, and
+              confirm (or click <strong>Cancel</strong> if no matching active parent exists).
+            </li>
+            <li>
+              <strong>Verify Context &amp; Attachments:</strong> Open the Parent <code>INC</code> and verify that any unique
+              description text, copied attachments, and the child link note appear in <strong>Work Notes</strong> /
+              <strong>Related Records</strong>.
+            </li>
+            <li>
+              <strong>Avoid False Caller Notifications:</strong> Do not manually send resolution communications on the
+              duplicate ticket; work and update the caller from the Parent <code>INC</code>.
+            </li>
+            <li>
+              <strong>Handle Exceptions:</strong> If the caller submitted under a different account/alias or the primary
+              ticket already closed, set <code>parent_incident</code> manually or escalate to ServiceNow admins if a
+              legitimate ticket was blocked at intake.
+            </li>
+          </ol>
+        </section>
+
+        <section id="sec-7">
+          <h2>7. Sub-Production Test Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Workstream</th>
+                  <th>Test Scenario</th>
+                  <th>Steps to Execute</th>
+                  <th>Expected Result</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tc-id">TC-01</td>
+                  <td>Multi-Click</td>
+                  <td>Rapid double/triple click on valid submit</td>
+                  <td>Enter valid required fields on Portal/Record Producer; click Submit 3 times rapidly</td>
+                  <td><code>c.isSubmitting</code> locks immediately; only <strong>1</strong> <code>INC</code> is created; single confirmation/redirect occurs</td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-02</td>
+                  <td>Multi-Click</td>
+                  <td>Validation, server, or network error recovery</td>
+                  <td>Trigger a missing field or simulated error on submit, fix input, and click Submit again</td>
+                  <td><code>c.isSubmitting</code> resets on error; user can retry and create <strong>1</strong> <code>INC</code> once valid</td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-03</td>
+                  <td>Email Guard</td>
+                  <td>Matching duplicate within time window</td>
+                  <td>Create an active <code>INC</code>, then trigger a second intake with same <code>caller_id</code> and <code>short_description</code> within 10 minutes</td>
+                  <td>Duplicate <code>INC</code> insert is aborted; info message references existing <code>INC</code>; incoming details append to existing <code>INC</code> <strong>Work Notes</strong></td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-04</td>
+                  <td>Email Guard</td>
+                  <td>Outside window or different caller/subject</td>
+                  <td>Repeat intake after 10+ minutes, with a different <code>short_description</code>, or for a different <code>caller_id</code></td>
+                  <td>New <code>INC</code> creates normally without aborting or adding work notes to unrelated incidents</td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-05</td>
+                  <td>Close as Duplicate</td>
+                  <td>Happy path parent link &amp; resolution</td>
+                  <td>Open duplicate <code>INC</code> in Workspace; click <strong>Close as Duplicate</strong> Form Declarative Action, pick active parent in <code>g_modal.showFields</code>, confirm</td>
+                  <td><code>parent_incident</code> sets; <code>IncidentDuplicateHelper</code> sets <em>Duplicate</em> close code and <strong>Resolved</strong> state (or configured value); opens parent cleanly</td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-06</td>
+                  <td>Close as Duplicate</td>
+                  <td>Unique description &amp; attachment transfer</td>
+                  <td>Attach a file and enter unique description text on duplicate <code>INC</code> (different from parent), then run <strong>Close as Duplicate</strong></td>
+                  <td>Attachments copy to parent <code>INC</code>; unique description transfers into parent <strong>Work Notes</strong></td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-07</td>
+                  <td>Close as Duplicate</td>
+                  <td>Missing caller, self-parenting, or cancel</td>
+                  <td>Run action with blank <code>caller_id</code>, choose current <code>INC</code> as parent, or cancel/submit blank modal</td>
+                  <td>Error message shows or modal dismisses cleanly with no <code>state</code> or <code>close_code</code> change</td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+                <tr>
+                  <td class="tc-id">TC-08</td>
+                  <td>Notifications &amp; Sync</td>
+                  <td>Suppress duplicate resolution email &amp; cascade close</td>
+                  <td>Close duplicate via action, then resolve/close the Parent <code>INC</code></td>
+                  <td>No "Incident Resolved" email sent for the <em>Duplicate</em> closure; parent resolution cascades cleanly via <code>Update Child Incidents</code></td>
+                  <td><span class="status-box">[ ] Pass / Fail</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-8">
+          <h2>8. Implementation Roadmap</h2>
+          <div class="phase-grid">
+            <div class="phase-card">
+              <h3>Phase 1: Baseline &amp; Multi-Click Guard</h3>
+              <ul>
+                <li>Pull 30-day duplicate <code>INC</code> baseline (email vs. portal/form).</li>
+                <li>Verify <code>Update Child Incidents</code> and resolution email conditions.</li>
+                <li>Ship <code>isSubmitting</code> protection and run <strong>TC-01 &amp; TC-02</strong>.</li>
+              </ul>
+            </div>
+            <div class="phase-card">
+              <h3>Phase 2: Declarative Action &amp; Helper</h3>
+              <ul>
+                <li>Create <code>IncidentDuplicateHelper</code> Script Include.</li>
+                <li>Configure Form Declarative Action with <code>g_modal.showFields</code> on Action Bar.</li>
+                <li>Run <strong>TC-05 through TC-08</strong> in sub-production.</li>
+              </ul>
+            </div>
+            <div class="phase-card">
+              <h3>Phase 3: Rapid-Intake Guard &amp; Rollout</h3>
+              <ul>
+                <li>Pilot <code>Before Insert</code> guard with conservative window and run <strong>TC-03 &amp; TC-04</strong>.</li>
+                <li>Publish Section 6 Agent Runbook to service desk.</li>
+                <li>Review duplicate volume and link metrics 2–4 weeks post-launch.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-9">
+          <h2>9. Open Decisions to Confirm Before Deployment</h2>
+          <ul>
+            <li><strong>Target Closure State:</strong> Should <code>IncidentDuplicateHelper</code> set duplicates to <strong>Resolved</strong> (allowing cascade closure with the parent) or directly to <strong>Closed</strong>?</li>
+            <li><strong>Mandatory Closure Fields:</strong> Are fields like <code>close_notes</code>, <code>close_code</code>, or <code>resolved_by</code> enforced by dictionary rules or UI policies on <code>incident</code> in your instance?</li>
+            <li><strong>Attachment &amp; Subject Rules:</strong> Should all attachments copy unconditionally, and is exact <code>short_description</code> + <code>caller_id</code> matching sufficient for your email traffic?</li>
+          </ul>
+        </section>
+
+        <footer class="doc-footer">
+          <span>ServiceNow Incident Deduplication Project Bible — Archive Copy</span>
+          <span>Generated December 16, 2026</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
