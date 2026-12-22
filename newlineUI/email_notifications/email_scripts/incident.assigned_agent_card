@@ -1,0 +1,75 @@
+(function runMailScript(current, template, email, email_action, event) {
+  if (!current || current.assigned_to.nil()) {
+    template.print(
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:14px 0;border:1px solid #e6e6e6;border-top:3px solid #ffc845;border-bottom:2px solid #ba182e;background-color:#f7f7f7;font-family:Arial,Helvetica,sans-serif;">' +
+        '<tr><td style="padding:14px 16px;color:#454545;font-size:13px;">' +
+          '<strong style="color:#000000;">Assigned Agent:</strong> No agent is assigned yet. Your request is in the queue and will be picked up shortly.' +
+        '</td></tr>' +
+      '</table>'
+    );
+    return;
+  }
+
+  var userGr = current.assigned_to.getRefRecord();
+  if (!userGr || !userGr.isValid() || !userGr.canRead()) {
+    return;
+  }
+
+  var name = gs.nil(userGr.getDisplayValue('name')) ? 'Assigned Agent' : userGr.getDisplayValue('name');
+  var title = gs.nil(userGr.getDisplayValue('title')) ? 'Support Specialist' : userGr.getDisplayValue('title');
+  var dept = userGr.getDisplayValue('department') || '';
+  var loc = userGr.getDisplayValue('location') || '';
+  var phone = userGr.getDisplayValue('phone') || '';
+
+  var parts = name.trim().split(/\s+/);
+  var initials = ((parts[0] ? parts[0][0] : '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+
+  var photoSysId = userGr.getValue('photo');
+  var baseUrl = gs.getProperty('glide.servlet.uri') || '';
+  var avatarHtml = '';
+
+  if (photoSysId && baseUrl) {
+    avatarHtml = '<img src="' + baseUrl + photoSysId + '.iix" alt="' + name + '" width="56" height="56" style="display:block;width:56px;height:56px;border-radius:50%;border:2px solid #ba182e;object-fit:cover;" />';
+  } else {
+    avatarHtml =
+      '<div style="width:56px;height:56px;line-height:56px;text-align:center;border-radius:50%;background-color:#f7f7f7;border:2px solid #ba182e;color:#8d1324;font-weight:700;font-size:18px;font-family:Arial,Helvetica,sans-serif;">' +
+        initials +
+      '</div>';
+  }
+
+  var metaRows = '';
+  if (dept) {
+    metaRows += '<tr><td style="padding:2px 8px 2px 0;color:#454545;font-weight:700;font-size:12px;">Department</td><td style="padding:2px 0;color:#000000;font-size:12px;">' + dept + '</td></tr>';
+  }
+  if (loc) {
+    metaRows += '<tr><td style="padding:2px 8px 2px 0;color:#454545;font-weight:700;font-size:12px;">Location</td><td style="padding:2px 0;color:#000000;font-size:12px;">' + loc + '</td></tr>';
+  }
+  if (phone) {
+    metaRows += '<tr><td style="padding:2px 8px 2px 0;color:#454545;font-weight:700;font-size:12px;">Phone</td><td style="padding:2px 0;color:#000000;font-size:12px;">' + phone + '</td></tr>';
+  }
+
+  var html =
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:14px 0;border:1px solid #e6e6e6;border-top:3px solid #ffc845;border-bottom:2px solid #ba182e;background-color:#ffffff;font-family:Arial,Helvetica,sans-serif;">' +
+      '<tr>' +
+        '<td style="padding:10px 16px;border-bottom:1px solid #e6e6e6;font-size:13px;font-weight:700;color:#000000;">' +
+          'Assigned Agent' +
+        '</td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td style="padding:14px 16px;">' +
+          '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">' +
+            '<tr>' +
+              '<td width="70" valign="top" style="padding-right:12px;">' + avatarHtml + '</td>' +
+              '<td valign="top">' +
+                '<div style="font-size:16px;font-weight:700;color:#000000;line-height:1.25;">' + name + '</div>' +
+                '<div style="font-size:13px;color:#454545;margin:2px 0 8px;">' + title + '</div>' +
+                (metaRows ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0">' + metaRows + '</table>' : '') +
+              '</td>' +
+            '</tr>' +
+          '</table>' +
+        '</td>' +
+      '</tr>' +
+    '</table>';
+
+  template.print(html);
+})(current, template, email, email_action, event);

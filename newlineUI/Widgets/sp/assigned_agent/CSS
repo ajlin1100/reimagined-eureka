@@ -1,0 +1,146 @@
+.smith-agent-card.assigned-agent-card {
+  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  box-shadow: none;
+
+  .agent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border-top: 3px solid #ffc845;
+    border-bottom: 2px solid #ba182e;
+    border-radius: 8px 8px 0 0;
+    padding: 13px 18px;
+
+    .agent-heading-title {
+      font-weight: 700;
+      color: #000000;
+      font-size: 15px;
+
+      i {
+        margin-right: 6px;
+        color: #ba182e;
+      }
+    }
+
+    .agent-state-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #f7f7f7;
+      border: 1px solid #e6e6e6;
+      color: #454545;
+
+      .presence-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #7f7f7f;
+      }
+
+      &.is-active {
+        color: #8d1324;
+        border-color: #ffc845;
+
+        .presence-dot {
+          background-color: #ba182e;
+        }
+      }
+    }
+  }
+
+  .agent-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .avatar-wrap {
+    flex-shrink: 0;
+
+    .agent-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ba182e;
+    }
+
+    .agent-initials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f7f7f7;
+      color: #8d1324;
+      border: 2px solid #ba182e;
+      font-weight: 700;
+      font-size: 20px;
+    }
+  }
+
+  .agent-name {
+    margin: 0 0 3px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  .agent-title {
+    font-size: 13px;
+    color: #454545;
+  }
+
+  .agent-meta {
+    margin: 0 0 14px;
+    padding-top: 10px;
+    border-top: 1px solid #e6e6e6;
+    font-size: 13px;
+
+    .meta-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+
+      dt {
+        color: #454545;
+        font-weight: 700;
+        min-width: 82px;
+      }
+
+      dd {
+        margin: 0;
+        color: #000000;
+      }
+    }
+  }
+
+  .btn-smith-outline {
+    background-color: #ffffff;
+    border: 1px solid #ba182e;
+    color: #8d1324;
+    border-radius: 6px;
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background-color: #8d1324;
+      border-color: #8d1324;
+      color: #ffffff;
+    }
+  }
+
+  .agent-unassigned {
+    color: #454545;
+    background-color: #f7f7f7;
+    border-radius: 0 0 8px 8px;
+  }
+}

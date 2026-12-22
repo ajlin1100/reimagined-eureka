@@ -1,0 +1,12 @@
+api.controller = function($window) {
+  var c = this;
+
+  c.openUserProfile = function(userSysId) {
+    if (!userSysId) {
+      return;
+    }
+    // Adjust target page if your portal uses a custom user profile page
+    var url = '?id=user_profile&sys_id=' + encodeURIComponent(userSysId);
+    $window.location.href = url;
+  };
+};

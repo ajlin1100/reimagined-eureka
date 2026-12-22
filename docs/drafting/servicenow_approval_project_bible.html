@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiceNow Service Portal Approval Page — Project Bible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --smith-red: #ba182e;
+      --dark-smith-red: #8d1324;
+      --smith-yellow: #ffc845;
+      --black: #000000;
+      --dark-gray: #454545;
+      --medium-gray: #7f7f7f;
+      --light-gray: #e6e6e6;
+      --lighter-gray: #f7f7f7;
+      --white: #ffffff;
+      --soft-tint: #fdf2f4;
+      --code-bg: #1f2328;
+      --code-text: #f6f8fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--dark-gray);
+      background-color: var(--lighter-gray);
+    }
+
+    .page-shell {
+      max-width: 1080px;
+      margin: 32px auto;
+      padding: 0 20px 48px;
+    }
+
+    .doc-header {
+      background-color: var(--white);
+      border: 1px solid var(--light-gray);
+      border-top: 4px solid var(--smith-yellow);
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+
+    .supertitle {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--smith-red);
+      border-bottom: 2px solid var(--smith-red);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .doc-subtitle {
+      margin: 0 0 18px;
+      font-size: 17px;
+      color: var(--dark-gray);
+    }
+
+    .yellow-rule {
+      height: 3px;
+      width: 96px;
+      background-color: var(--smith-yellow);
+      border: 0;
+      margin: 0 0 18px;
+    }
+
+    .meta-banner {
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      border-left: 4px solid var(--smith-red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--black);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toc-nav {
+      background-color: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+    }
+
+    .toc-nav h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--black);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .toc-list a {
+      color: var(--smith-red);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus {
+      color: var(--dark-smith-red);
+    }
+
+    section.bible-section {
+      background-color: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--light-gray);
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--black);
+      position: relative;
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 3px;
+      background-color: var(--smith-red);
+      margin-top: 8px;
+    }
+
+    h3.sub-heading {
+      margin: 22px 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--dark-gray);
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--smith-red);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--dark-smith-red);
+    }
+
+    code.inline-code {
+      font-family: "Source Code Pro", monospace;
+      font-size: 0.9em;
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      color: var(--dark-smith-red);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--light-gray);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--lighter-gray);
+      color: var(--black);
+      font-weight: 700;
+      border-bottom: 2px solid var(--smith-red);
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fcfcfc;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid #cccccc;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .callout-note {
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      border-left: 4px solid var(--smith-yellow);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+
+    .callout-warn {
+      background-color: var(--soft-tint);
+      border: 1px solid var(--light-gray);
+      border-left: 4px solid var(--dark-smith-red);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      color: var(--black);
+    }
+
+    .widget-card {
+      border: 1px solid var(--light-gray);
+      border-top: 3px solid var(--smith-yellow);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin: 18px 0 24px;
+      background-color: var(--white);
+    }
+
+    .widget-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 2px solid var(--smith-red);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .widget-card-header h3 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--black);
+    }
+
+    .badge-rule {
+      display: inline-block;
+      background-color: var(--lighter-gray);
+      color: var(--dark-smith-red);
+      border: 1px solid var(--smith-yellow);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .code-block-wrap {
+      margin: 12px 0 18px;
+    }
+
+    .code-block-label {
+      display: block;
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      border-bottom: 0;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      padding: 6px 12px;
+      font-family: "Source Code Pro", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--light-gray);
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+      overflow-x: auto;
+      font-family: "Source Code Pro", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .doc-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--medium-gray);
+      padding: 12px 0 8px;
+    }
+
+    @media (max-width: 720px) {
+      .doc-header,
+      section.bible-section,
+      .widget-card {
+        padding: 20px 18px;
+      }
+
+      .doc-header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="doc-header">
+      <div class="supertitle">Project Bible - Archive Blueprint</div>
+      <h1>ServiceNow Service Portal Approval Page</h1>
+      <p class="doc-subtitle">Technical specification, dynamic widget visibility architecture, activity stream consolidation, and Robert H. Smith School of Business brand alignment for non-back-end and back-end approvers.</p>
+      <hr class="yellow-rule" />
+      <div class="meta-banner">
+        <div class="meta-item">
+          <strong>Platform</strong>
+          ServiceNow Service Portal (<code class="inline-code">sysapproval_approver</code>)
+        </div>
+        <div class="meta-item">
+          <strong>Target Workflows</strong>
+          Knowledge Base (<code class="inline-code">kb_knowledge</code>), RITM (<code class="inline-code">sc_req_item</code>), &amp; General Approvals
+        </div>
+        <div class="meta-item">
+          <strong>Visual Standard</strong>
+          Robert H. Smith School of Business Brand Tokens
+        </div>
+        <div class="meta-item">
+          <strong>Document Role</strong>
+          Implementation &amp; Archive Reference
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc-nav" aria-label="Table of Contents">
+      <h2>Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#overview">1. Overview &amp; Problem Statement</a></li>
+        <li><a href="#architecture">2. Dynamic Visibility &amp; Functional Fixes</a></li>
+        <li><a href="#branding">3. Smith School of Business Brand Alignment</a></li>
+        <li><a href="#widgets">4. Complete Updated Widget Codebase</a></li>
+        <li><a href="#verification">5. Deployment &amp; Testing Checklist</a></li>
+      </ul>
+    </nav>
+
+    <section id="overview" class="bible-section">
+      <h2 class="section-heading">1. Overview &amp; Problem Statement</h2>
+      <p>To support governed creation and updates of Knowledge Base articles alongside existing ticket approval workflows, email notifications route approvers to either the platform back end or the Service Portal Approver page. Previously, the Service Portal approval experience lacked a widget capable of rendering Knowledge Base (<code class="inline-code">kb_knowledge</code>) article content, and several existing approval widgets either displayed regardless of record type or contained assumptions tied to specific task tables.</p>
+      <p>This project bible records the architectural changes, bug fixes, activity stream consolidation, and brand styling updates applied across the Service Portal approval page widgets.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Widget / Component</th>
+            <th>Intended Scope</th>
+            <th>Primary Purpose &amp; Key Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KB Article Approval Preview</strong> (cloned from <code class="inline-code">KB Article Page</code>)</td>
+            <td><code class="inline-code">kb_knowledge</code> approvals only</td>
+            <td>Resolves article ID from <code class="inline-code">sysapproval_approver.document_id</code>, skips reader view-count inflation during approval previews, shows workflow state, and hides when not a KB approval.</td>
+          </tr>
+          <tr>
+            <td><strong>[PTSN] RITM Checklist Items</strong></td>
+            <td><code class="inline-code">sc_req_item</code> approvals / RITMs</td>
+            <td>Resolves RITM via <code class="inline-code">sysapproval</code> or <code class="inline-code">document_id</code> (with URL fallback), allows assigned approvers to view checklists, and hides on non-RITM approvals.</td>
+          </tr>
+          <tr>
+            <td><strong>[PTSN] Ticket Fields - Approval v2</strong></td>
+            <td>Generic target record referenced by approval</td>
+            <td>Resolves <code class="inline-code">document_id</code> first (then <code class="inline-code">sysapproval</code>), safely extracts fields present on the target table, and suppresses empty/non-target panels.</td>
+          </tr>
+          <tr>
+            <td><strong>[PTSN] Approval.RITM Variables</strong></td>
+            <td><code class="inline-code">sc_req_item</code> approvals only</td>
+            <td>Enforces <code class="inline-code">sc_req_item</code> context, fixes RITM number/ID usage instead of assuming an <code class="inline-code">sc_request</code> parent, and hides on non-RITM records.</td>
+          </tr>
+          <tr>
+            <td><strong>Merged ApproveLog</strong> (replaces <code class="inline-code">ApproveLog</code> + <code class="inline-code">ApproveLog2</code>)</td>
+            <td>All valid <code class="inline-code">sysapproval_approver</code> records</td>
+            <td>Combines underlying document conversation and approval-record conversation into a single tabbed panel so <code class="inline-code">ApproveLog2</code> can be retired from the page.</td>
+          </tr>
+          <tr>
+            <td><strong>[PTSN] Approval.ApproveBar</strong></td>
+            <td>All valid <code class="inline-code">sysapproval_approver</code> records</td>
+            <td>Displays approval state, metadata, and Approve/Reject actions for the assigned approver, resolving target titles across <code class="inline-code">document_id</code> and <code class="inline-code">sysapproval</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="architecture" class="bible-section">
+      <h2 class="section-heading">2. Dynamic Visibility &amp; Functional Fixes</h2>
+      <p>Because a shared Service Portal approval page handles multiple record types, each widget enforces explicit server-side validation and Angular <code class="inline-code">ng-if</code> guards so irrelevant panels do not render or clutter the page.</p>
+
+      <ul>
+        <li><strong>Document Resolution Order:</strong> Approval records link to target records via <code class="inline-code">document_id</code> (standard across all tables including <code class="inline-code">kb_knowledge</code>) and <code class="inline-code">sysapproval</code> (common on task records). Widgets check the applicable reference(s), verify <code class="inline-code">isValidRecord()</code> and <code class="inline-code">canRead()</code>, and fall back to URL parameters (<code class="inline-code">sysparm_approval</code>, <code class="inline-code">approval_id</code>, or <code class="inline-code">sys_id</code>) when <code class="inline-code">$sp.getRecord()</code> is not bound.</li>
+        <li><strong>Strict Type Gating:</strong> Knowledge Base and RITM-specific widgets expose explicit flags (<code class="inline-code">data.isKbApproval</code> and <code class="inline-code">data.isRitmApproval</code>) and bind <code class="inline-code">ng-if</code> to those flags so non-matching approvals render nothing in the DOM.</li>
+        <li><strong>Analytics &amp; Reference Fixes:</strong> The KB approval preview avoids incrementing view counts or inserting <code class="inline-code">kb_use</code> reader records during approval review; the RITM variables widget reads RITM fields directly rather than querying child RITMs by request ID; and <code class="inline-code">ApproveBar</code> clears <code class="inline-code">data.op</code> after handling actions and refreshes state display values.</li>
+        <li><strong>Activity Stream Consolidation:</strong> Merging <code class="inline-code">[PTSN] Approval.ApproveLog</code> and <code class="inline-code">[PTSN] Approval.ApproveLog2</code> provides tabbed switching between <em>Record Activity</em> and <em>Approval Activity</em> (or defaults to whichever stream is available), eliminating duplicate conversation panels.</li>
+      </ul>
+
+      <div class="callout-note">
+        <strong>Governance Note on Draft &amp; Review Articles:</strong> Even when the KB preview widget resolves a <code class="inline-code">kb_knowledge</code> record in <code class="inline-code">Draft</code> or <code class="inline-code">Review</code> workflow states, <code class="inline-code">articleGR.canRead()</code> and attachment ACLs (<code class="inline-code">sys_attachment</code>) govern whether non-back-end approvers can read the article text and attachments.
+      </div>
+    </section>
+
+    <section id="branding" class="bible-section">
+      <h2 class="section-heading">3. Smith School of Business Brand Alignment</h2>
+      <p>All widget templates and stylesheets were updated to replace legacy blue portal accents (<code class="inline-code">panel-primary</code>, <code class="inline-code">bg-primary</code>, <code class="inline-code">label-info</code>, <code class="inline-code">alert-info</code>, and <code class="inline-code">#0072C6</code>) with Robert H. Smith School of Business visual tokens and accessibility practices.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Token / Rule</th>
+            <th>Value / Specification</th>
+            <th>Application in Approval Widgets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="swatch" style="background:#ba182e;"></span><strong>Smith Red</strong></td>
+            <td><code class="inline-code">#ba182e</code></td>
+            <td>Primary action buttons (Approve), active stream tab, panel header bottom rule, and links.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#8d1324;"></span><strong>Dark Smith Red</strong></td>
+            <td><code class="inline-code">#8d1324</code></td>
+            <td>Hover and focus states for buttons, links, and tabs, plus critical/rejected indicator accents.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#ffc845;"></span><strong>Smith Yellow</strong></td>
+            <td><code class="inline-code">#ffc845</code></td>
+            <td>Supporting top accent rule on panel headers, workflow/stage tags, and notice left borders.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#000000;"></span><strong>Black</strong></td>
+            <td><code class="inline-code">#000000</code></td>
+            <td>Panel titles, field labels, and high-emphasis status text.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#454545;"></span><strong>Dark Gray</strong></td>
+            <td><code class="inline-code">#454545</code></td>
+            <td>Body copy, field values, and standard text content.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#7f7f7f;"></span><strong>Medium Gray</strong></td>
+            <td><code class="inline-code">#7f7f7f</code></td>
+            <td>Secondary metadata, timestamps/view labels, and disabled control states.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#e6e6e6;"></span><strong>Light Gray</strong></td>
+            <td><code class="inline-code">#e6e6e6</code></td>
+            <td>Panel borders, dividers, and inactive tab/control outlines.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#f7f7f7;"></span><strong>Lighter Gray</strong></td>
+            <td><code class="inline-code">#f7f7f7</code></td>
+            <td>Quiet surfaces, checklist item cards, notices, and preformatted blocks.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#ffffff;"></span><strong>White</strong></td>
+            <td><code class="inline-code">#ffffff</code></td>
+            <td>Primary panel/card surfaces and reversed text on Smith red controls.</td>
+          </tr>
+          <tr>
+            <td><strong>Typography &amp; Shape</strong></td>
+            <td><code class="inline-code">Source Sans 3</code>, &le; <code class="inline-code">10px</code> radius, low shadow</td>
+            <td>Applied across widget panels and controls with explicit text labels alongside color cues.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="widgets" class="bible-section">
+      <h2 class="section-heading">4. Complete Updated Widget Codebase</h2>
+      <p>Copy each widget's Server Script, Client Script (where applicable), HTML Template, and CSS into its corresponding ServiceNow Service Portal widget record.</p>
+
+      <!-- 1. Merged ApproveLog -->
+      <article class="widget-card">
+        <div class="widget-card-header">
+          <h3>Merged ApproveLog (Replaces ApproveLog &amp; ApproveLog2)</h3>
+          <span class="badge-rule">Visible on Valid Approval Records</span>
+        </div>
+        <p>Renders activity streams for both the underlying document (when readable) and the <code class="inline-code">sysapproval_approver</code> record inside a single tabbed panel.</p>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+	data.isValid = false;
+	data.hasDocumentStream = false;
+	data.hasApprovalStream = false;
+	data.documentConversation = null;
+	data.approvalConversation = null;
+	data.documentTitle = "";
+	data.approvalTitle = gs.getMessage("Activity Stream for Approval");
+
+	g_approval_form_request = true; // For approval summarizer ACLs
+
+	var gr = $sp.getRecord();
+	if (!gr || !gr.isValidRecord()) {
+		var approvalId = $sp.getParameter("sysparm_approval") || $sp.getParameter("approval_id") || $sp.getParameter("sys_id");
+		if (!approvalId) {
+			delete g_approval_form_request;
+			return;
+		}
+		var appGr = new GlideRecord("sysapproval_approver");
+		if (!appGr.get(approvalId)) {
+			delete g_approval_form_request;
+			return;
+		}
+		gr = appGr;
+	}
+
+	if (gr.getTableName() != "sysapproval_approver" || !gr.canRead()) {
+		delete g_approval_form_request;
+		return;
+	}
+
+	data.isValid = true;
+
+	var baseOptions = {
+		placeholder: gs.getMessage("Type your message here..."),
+		placeholderNoEntries: gs.getMessage("Start a conversation..."),
+		btnLabel: gs.getMessage("Send")
+	};
+
+	var targetDoc = getRecordBeingApproved(gr);
+	if (targetDoc && targetDoc.isValidRecord()) {
+		var docTitle = gs.getMessage("Activity Stream for {0}", targetDoc.getDisplayValue() || targetDoc.getLabel());
+		var docOptions = {
+			sys_id: targetDoc.getUniqueValue(),
+			table: targetDoc.getRecordClassName(),
+			title: docTitle,
+			placeholder: baseOptions.placeholder,
+			placeholderNoEntries: baseOptions.placeholderNoEntries,
+			btnLabel: baseOptions.btnLabel
+		};
+		data.documentConversation = $sp.getWidget("widget-ticket-conversation", docOptions);
+		data.documentTitle = docTitle;
+		data.hasDocumentStream = Boolean(data.documentConversation);
+	}
+
+	var appOptions = {
+		sys_id: gr.getUniqueValue(),
+		table: gr.getRecordClassName(),
+		title: data.approvalTitle,
+		placeholder: baseOptions.placeholder,
+		placeholderNoEntries: baseOptions.placeholderNoEntries,
+		btnLabel: baseOptions.btnLabel
+	};
+	data.approvalConversation = $sp.getWidget("widget-ticket-conversation", appOptions);
+	data.hasApprovalStream = Boolean(data.approvalConversation);
+
+	function getRecordBeingApproved(approvalGr) {
+		if (!approvalGr || !approvalGr.isValidRecord()) {
+			return null;
+		}
+
+		var approvalTargetRecord = null;
+		if (!approvalGr.document_id.nil()) {
+			var docRef = approvalGr.document_id.getRefRecord();
+			if (docRef && docRef.isValidRecord()) {
+				approvalTargetRecord = docRef;
+			}
+		}
+
+		if (!approvalTargetRecord && !approvalGr.sysapproval.nil()) {
+			var sysAppRef = approvalGr.sysapproval.getRefRecord();
+			if (sysAppRef && sysAppRef.isValidRecord()) {
+				approvalTargetRecord = sysAppRef;
+			}
+		}
+
+		return (approvalTargetRecord && approvalTargetRecord.canRead()) ? approvalTargetRecord : null;
+	}
+
+	delete g_approval_form_request;
+})();</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Client Script</span>
+          <pre>api.controller = function() {
+	var c = this;
+	c.activeTab = (c.data && c.data.hasDocumentStream) ? "document" : "approval";
+};</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div ng-if="data.isValid && (data.hasDocumentStream || data.hasApprovalStream)" class="panel smith-panel"&gt;
+  &lt;div class="panel-heading smith-panel-header clearfix"&gt;
+    &lt;h2 class="panel-title pull-left"&gt;
+      {{(c.activeTab === 'approval' || !data.hasDocumentStream) ? data.approvalTitle : data.documentTitle}}
+    &lt;/h2&gt;
+
+    &lt;ul ng-if="data.hasDocumentStream && data.hasApprovalStream" class="nav smith-stream-tabs pull-right"&gt;
+      &lt;li ng-class="{'active': c.activeTab === 'document'}"&gt;
+        &lt;a href="" ng-click="c.activeTab = 'document'"&gt;${Record Activity}&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li ng-class="{'active': c.activeTab === 'approval'}"&gt;
+        &lt;a href="" ng-click="c.activeTab = 'approval'"&gt;${Approval Activity}&lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+
+  &lt;div class="panel-body smith-panel-body"&gt;
+    &lt;div ng-if="data.hasDocumentStream && (c.activeTab === 'document' || !data.hasApprovalStream)"&gt;
+      &lt;sp-widget widget="data.documentConversation"&gt;&lt;/sp-widget&gt;
+    &lt;/div&gt;
+    &lt;div ng-if="data.hasApprovalStream && (c.activeTab === 'approval' || !data.hasDocumentStream)"&gt;
+      &lt;sp-widget widget="data.approvalConversation"&gt;&lt;/sp-widget&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS</span>
+          <pre>.smith-panel {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.smith-panel-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom: 2px solid #ba182e;
+  border-top: 3px solid #ffc845;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 15px;
+}
+
+.smith-panel-header .panel-title {
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.smith-panel-body {
+  padding: 15px;
+  color: #454545;
+}
+
+.smith-stream-tabs &gt; li &gt; a {
+  color: #454545;
+  background-color: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  margin-left: 6px;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+
+.smith-stream-tabs &gt; li &gt; a:hover,
+.smith-stream-tabs &gt; li &gt; a:focus {
+  color: #000000;
+  border-color: #8d1324;
+  background-color: #ffffff;
+}
+
+.smith-stream-tabs &gt; li.active &gt; a,
+.smith-stream-tabs &gt; li.active &gt; a:hover,
+.smith-stream-tabs &gt; li.active &gt; a:focus {
+  color: #ffffff;
+  background-color: #ba182e;
+  border-color: #ba182e;
+}</pre>
+        </div>
+      </article>
+
+      <!-- 2. Cloned KB Article Page -->
+      <article class="widget-card">
+        <div class="widget-card-header">
+          <h3>KB Article Approval Preview (Cloned KB Article Page)</h3>
+          <span class="badge-rule">Visible Only for kb_knowledge Approvals</span>
+        </div>
+        <p>Resolves the Knowledge Base article from <code class="inline-code">sysapproval_approver.document_id</code>, suppresses view-count bumps during approval review, and stays hidden for non-KB approvals.</p>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+	var t = data;
+	t.isvalid = false;
+	t.isKbApproval = false;
+	t.isApprovalContext = false;
+
+	var approvalId = $sp.getParameter("sysparm_approval") || $sp.getParameter("approval_id") || $sp.getParameter("sys_id");
+	if (!approvalId) {
+		return;
+	}
+
+	var approvalGR = new GlideRecord("sysapproval_approver");
+	if (!approvalGR.get(approvalId)) {
+		return;
+	}
+
+	t.isApprovalContext = true;
+	var targetId = resolveKbIdFromApproval(approvalGR);
+	if (!targetId) {
+		return;
+	}
+
+	var articleGR = new GlideRecord("kb_knowledge");
+	articleGR.addQuery("sys_id", targetId).addOrCondition("number", targetId);
+	articleGR.query();
+	if (!articleGR.next()) {
+		return;
+	}
+
+	if (!articleGR.canRead()) {
+		return;
+	}
+
+	t.isvalid = true;
+	t.isKbApproval = true;
+
+	t.category = articleGR.getValue("kb_category");
+	t.sys_id = articleGR.getUniqueValue();
+	t.table = articleGR.getRecordClassName();
+	t.workflowState = articleGR.getDisplayValue("workflow_state");
+	t.showAttachments = Boolean(articleGR.display_attachments);
+	t.categoryDisplay = articleGR.getDisplayValue("kb_category");
+	t.short_description = articleGR.getValue("short_description");
+	t.text = new global.KBViewModel().getArticleContentBySysId(articleGR.getUniqueValue());
+	t.articleType = articleGR.getValue("article_type");
+
+	t.sys_view_count = articleGR.getDisplayValue("sys_view_count");
+	t.sys_view_countValue = parseInt(articleGR.getValue("sys_view_count"), 10) || 0;
+	t.author = articleGR.getDisplayValue("author");
+	t.publishedUtc = articleGR.getValue("published");
+	t.number = articleGR.getValue("number");
+	if (showStarRating()) {
+		t.rating = articleGR.getValue("rating");
+	}
+	t.direct = Boolean(articleGR.direct);
+
+	data.kbId = [articleGR.getValue("kb_knowledge_base")];
+	data.kbName = articleGR.getDisplayValue("kb_knowledge_base");
+
+	t.breadcrumbs = [{ label: t.short_description, url: "#" }];
+	if (!articleGR.kb_category.nil()) {
+		var rec = articleGR.kb_category.getRefRecord();
+		while (rec.getRecordClassName() == "kb_category") {
+			t.breadcrumbs.unshift({ label: rec.getDisplayValue(), url: "?id=kb_category&amp;kb_category=" + rec.getUniqueValue() + "&amp;kb_id=" + data.kbId });
+			rec = rec.parent_id.getRefRecord();
+		}
+	}
+
+	var kbs = $sp.getKnowledgeBases();
+	var countOfKb = kbs.split(",").length;
+
+	data.kb_knowledge_page = $sp.getDisplayValue("kb_knowledge_page") || "kb_view";
+	if (countOfKb &gt; 1) {
+		if (GlideStringUtil.notNil(data.kbName)) {
+			t.breadcrumbs.unshift({ label: data.kbName, url: "?id=" + data.kb_knowledge_page + "&amp;kb_id=" + data.kbId });
+		}
+		t.breadcrumbs.unshift({ label: gs.getMessage("All Knowledge Bases"), url: "?id=" + t.kb_knowledge_page });
+	} else {
+		t.breadcrumbs.unshift({ label: gs.getMessage("Knowledge Base"), url: "?id=" + t.kb_knowledge_page });
+	}
+
+	if (global.KBVersioning) {
+		var latestAccessibleVersionGR = new global.KBVersioning().getLatestAccessibleVersion(t.number);
+		var newerVersionID = latestAccessibleVersionGR.getUniqueValue();
+		if (newerVersionID != t.sys_id) {
+			data.newerVersionID = newerVersionID;
+		}
+	}
+})();
+
+function resolveKbIdFromApproval(approvalGR) {
+	if (!approvalGR || !approvalGR.document_id) {
+		return "";
+	}
+	var docGR = approvalGR.document_id.getRefRecord();
+	if (docGR &amp;&amp; docGR.isValidRecord() &amp;&amp; docGR.getTableName() === "kb_knowledge") {
+		return docGR.getUniqueValue();
+	}
+	return "";
+}
+
+function showStarRating() {
+	if (options.show_star_rating == "Yes") {
+		return true;
+	}
+
+	if (options.show_star_rating == "No") {
+		return false;
+	}
+
+	if (gs.getProperty("glide.knowman.show_rating_options", "true") != "true") {
+		return false;
+	}
+
+	if (!gs.hasRole(gs.getProperty("glide.knowman.show_rating_options.roles"))) {
+		return false;
+	}
+
+	if (gs.getProperty("glide.knowman.show_star_rating", "true") != "true") {
+		return false;
+	}
+
+	return gs.hasRole(gs.getProperty("glide.knowman.show_star_rating.roles"));
+}</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div ng-if="data.isKbApproval" class="smith-kb-preview"&gt;
+
+  &lt;div ng-if="::data.newerVersionID" class="version-link smith-notice m-b"&gt;
+    &lt;span class="fa fa-info-circle"&gt;&lt;/span&gt;
+    &lt;a class="smith-link" href="?id=kb_article&amp;sys_id={{::data.newerVersionID}}"&gt;${An updated version of this article is available.}&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class="panel smith-panel"&gt;
+
+    &lt;div class="panel-heading smith-panel-header"&gt;
+      &lt;h2 class="panel-title" style="overflow:hidden"&gt;
+        &lt;span class="pull-left"&gt;
+          {{::data.short_description}}
+          &lt;span ng-if="data.isApprovalContext && data.workflowState" class="smith-state-tag"&gt;
+            ${Workflow State}: {{::data.workflowState}}
+          &lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="pull-right smith-meta-label"&gt;{{::data.number}}&lt;/span&gt;
+      &lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class="panel-body smith-panel-body m-b-lg wrapper-lg"&gt;
+
+      &lt;div class="row m-b-lg b-b smith-meta-row"&gt;
+        &lt;span class="author pad-right smith-meta-label" ng-if="data.author"&gt;
+          &lt;glyph sn-char="user" class="pad-right"&gt;&lt;/glyph&gt;
+          ${Authored by {{::data.author}}}
+        &lt;/span&gt;
+        &lt;span ng-if="data.sys_view_countValue == 1" class="views pad-right smith-meta-label"&gt;
+          &lt;span class="pad-right"&gt;&amp;#8226;&lt;/span&gt; &lt;glyph sn-char="eye-open" class="pad-right"&gt;&lt;/glyph&gt;
+          ${{{::data.sys_view_count}} View}
+        &lt;/span&gt;
+        &lt;span ng-if="data.sys_view_countValue &gt; 1" class="views pad-right smith-meta-label"&gt;
+          &lt;span class="pad-right"&gt;&amp;#8226;&lt;/span&gt; &lt;glyph sn-char="eye-open" class="pad-right"&gt;&lt;/glyph&gt;
+          ${{{::data.sys_view_count}} Views}
+        &lt;/span&gt;
+        &lt;span class="published pad-right smith-meta-label"&gt;
+          &lt;span class="pad-right"&gt;&amp;#8226;&lt;/span&gt; &lt;glyph sn-char="calendar" class="pad-right"&gt;&lt;/glyph&gt;
+          &lt;sn-day-ago date="data.publishedUtc" label="publishedMsg"&gt;&lt;/sn-day-ago&gt;
+        &lt;/span&gt;
+        &lt;span ng-if="data.rating &gt; 0 && !data.direct" title="{{::data.rating}} rating"&gt;
+          &lt;span class="pad-right"&gt;&amp;#8226;&lt;/span&gt;
+          &lt;span class="sr-only"&gt;Article rating - {{::data.rating}}&lt;/span&gt;
+          &lt;uib-rating sp-rating ng-model="::data.rating" max="5" readonly="true" aria-hidden="true" state-on="'fa fa-star smith-star-on'" state-off="'fa fa-star smith-star-off'"&gt;&lt;/uib-rating&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div ng-if="!data.direct" class="kb_article smith-article-body" ng-class="{'knowledge-wiki-text' : data.articleType == 'wiki'}" ng-bind-html="::data.text" style="overflow-x:auto;"&gt;&lt;/div&gt;
+
+      &lt;h4 ng-if="data.direct"&gt;
+        ${View or download the attachments below}
+      &lt;/h4&gt;
+      &lt;div ng-if="::data.showAttachments || data.direct" class="b-t m-t"&gt;
+        &lt;sp-attachment-manager table="::data.table" sys-id="::data.sys_id" omit-edit="true"&gt;&lt;/sp-attachment-manager&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS</span>
+          <pre>.smith-kb-preview,
+.smith-panel {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #454545;
+}
+
+.smith-panel {
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.smith-panel-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom: 2px solid #ba182e;
+  border-top: 3px solid #ffc845;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 15px;
+}
+
+.smith-panel-header .panel-title {
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.smith-panel-body {
+  color: #454545;
+}
+
+.smith-meta-label {
+  color: #7f7f7f;
+  font-weight: 600;
+}
+
+.smith-meta-row {
+  border-bottom-color: #e6e6e6;
+  padding-bottom: 10px;
+}
+
+.smith-state-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8d1324;
+  background-color: #f7f7f7;
+  border: 1px solid #ffc845;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.smith-notice {
+  background-color: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-left: 4px solid #ffc845;
+  color: #454545;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.smith-article-body a,
+.smith-link {
+  color: #ba182e;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.smith-article-body a:hover,
+.smith-article-body a:focus,
+.smith-link:hover,
+.smith-link:focus {
+  color: #8d1324;
+}
+
+.smith-star-on {
+  color: #ba182e;
+}
+
+.smith-star-off {
+  color: #e6e6e6;
+}</pre>
+        </div>
+      </article>
+
+      <!-- 3. [PTSN] RITM Checklist Items -->
+      <article class="widget-card">
+        <div class="widget-card-header">
+          <h3>[PTSN] RITM Checklist Items</h3>
+          <span class="badge-rule">Visible Only for sc_req_item Approvals / RITMs</span>
+        </div>
+        <p>Displays <code class="inline-code">u_ritm_chk</code> items for an RITM approval or record, allowing assigned approvers to view items and <code class="inline-code">itil</code> / <code class="inline-code">RSA - Core</code> users to toggle completion.</p>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+	data.isValid = false;
+	data.isRitmApproval = false;
+	data.checklistItems = [];
+	data.canInteract = false;
+
+	var gr = $sp.getRecord();
+	var approvalRecord = null;
+	var ritmSysId = '';
+	var isApprovalForm = false;
+
+	if (!gr || !gr.isValid()) {
+		var paramId = $sp.getParameter('sysparm_approval') || $sp.getParameter('approval_id') || $sp.getParameter('sys_id');
+		if (!paramId) {
+			return;
+		}
+		var maybeApproval = new GlideRecord('sysapproval_approver');
+		if (maybeApproval.get(paramId)) {
+			gr = maybeApproval;
+		} else {
+			var maybeRitm = new GlideRecord('sc_req_item');
+			if (maybeRitm.get(paramId)) {
+				gr = maybeRitm;
+			} else {
+				return;
+			}
+		}
+	}
+
+	if (gr.getTableName() == 'sc_req_item') {
+		if (!gr.canRead()) {
+			return;
+		}
+		ritmSysId = gr.getUniqueValue();
+	} else if (gr.getTableName() == 'sysapproval_approver') {
+		isApprovalForm = true;
+		approvalRecord = gr;
+		var ritmGr = null;
+
+		if (!gr.sysapproval.nil()) {
+			var sysApprovalRef = gr.sysapproval.getRefRecord();
+			if (sysApprovalRef &amp;&amp; sysApprovalRef.isValidRecord() &amp;&amp; sysApprovalRef.getTableName() == 'sc_req_item') {
+				ritmGr = sysApprovalRef;
+			}
+		}
+
+		if (!ritmGr && !gr.document_id.nil()) {
+			var docRef = gr.document_id.getRefRecord();
+			if (docRef &amp;&amp; docRef.isValidRecord() &amp;&amp; docRef.getTableName() == 'sc_req_item') {
+				ritmGr = docRef;
+			}
+		}
+
+		if (ritmGr && ritmGr.isValidRecord() &amp;&amp; ritmGr.canRead()) {
+			ritmSysId = ritmGr.getUniqueValue();
+		} else {
+			return;
+		}
+	} else {
+		return;
+	}
+
+	if (!ritmSysId) {
+		return;
+	}
+
+	data.isValid = true;
+	data.isRitmApproval = true;
+
+	var currentUser = gs.getUser();
+	var currentUserSysId = currentUser.getID();
+	var hasItilRole = currentUser.hasRole('itil');
+	var isMemberOfRSACore = currentUser.isMemberOf('RSA - Core');
+
+	if (hasItilRole || isMemberOfRSACore) {
+		data.canInteract = true;
+	}
+
+	if (input && input.action == 'toggleComplete' && data.canInteract) {
+		var checklistRecord = new GlideRecord('u_ritm_chk');
+		if (checklistRecord.get(input.sys_id)) {
+			checklistRecord.u_completed = input.isComplete;
+			var sysIdUpdated = checklistRecord.update();
+
+			data.success = !!sysIdUpdated;
+			data.message = sysIdUpdated ? "Update successful" : "Update failed";
+
+			gs.info("RITM Checklist Item " + input.sys_id + " u_completed updated to: " + checklistRecord.u_completed);
+		} else {
+			data.success = false;
+			data.message = "Checklist item not found for update: " + input.sys_id;
+			gs.error("RITM Checklist Item not found for sys_id: " + input.sys_id);
+		}
+	}
+
+	if (!hasItilRole && !isMemberOfRSACore) {
+		var isAssignedApprover = isApprovalForm && approvalRecord && (approvalRecord.getValue('approver') == currentUserSysId);
+
+		if (!isAssignedApprover) {
+			var ritmForVisibilityGr = new GlideRecord('sc_req_item');
+			if (!ritmForVisibilityGr.get(ritmSysId)) {
+				data.isValid = false;
+				data.isRitmApproval = false;
+				return;
+			}
+
+			var openedBy = ritmForVisibilityGr.getValue('opened_by');
+			var requestedFor = ritmForVisibilityGr.getValue('requested_for');
+
+			if (currentUserSysId != openedBy && currentUserSysId != requestedFor) {
+				data.isValid = false;
+				data.isRitmApproval = false;
+				return;
+			}
+		}
+	}
+
+	if (!data.isValid || !data.isRitmApproval) {
+		return;
+	}
+
+	var checklistGr = new GlideRecord('u_ritm_chk');
+	checklistGr.addQuery('u_requested_item', ritmSysId);
+	checklistGr.orderBy('u_stage');
+	checklistGr.query();
+
+	while (checklistGr.next()) {
+		var completedValue = checklistGr.getValue('u_completed');
+		var isCompletedBoolean = (completedValue === 'true' || completedValue == 1);
+
+		data.checklistItems.push({
+			sys_id: checklistGr.getUniqueValue(),
+			name: checklistGr.getDisplayValue('u_name'),
+			isComplete: isCompletedBoolean,
+			stage: checklistGr.getDisplayValue('u_stage'),
+			itemName: checklistGr.getDisplayValue('u_item_name')
+		});
+	}
+})();</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div ng-if="data.isValid && data.isRitmApproval" class="panel smith-panel"&gt;
+  &lt;div class="panel-heading smith-panel-header"&gt;
+    &lt;h2 class="panel-title"&gt;${Checklist Items}&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="panel-body smith-panel-body"&gt;
+    &lt;div ng-if="data.checklistItems.length &gt; 0"&gt;
+      &lt;ul class="list-group smith-checklist-group"&gt;
+        &lt;li ng-repeat="item in data.checklistItems" class="list-group-item smith-checklist-item"&gt;
+          &lt;i class="fa fa-fw"
+             ng-class="{ 'fa-check-square-o smith-check-complete': item.isComplete, 'fa-square-o': !item.isComplete, 'smith-check-disabled': !data.canInteract }"
+             ng-click="data.canInteract ? c.toggleComplete(item) : null"
+             ng-style="{'cursor': data.canInteract ? 'pointer' : 'not-allowed'}"
+             aria-label="{{item.isComplete ? 'Mark as Incomplete' : 'Mark as Complete'}}"
+             role="button"
+             tabindex="{{data.canInteract ? 0 : -1}}"&gt;&lt;/i&gt;
+          &lt;div class="checklist-item-content"&gt;
+            &lt;div ng-if="item.stage" class="smith-state-tag checklist-stage-label"&gt;
+              ${Stage}: {{::item.stage}}
+            &lt;/div&gt;
+            &lt;div class="checklist-item-name-row"&gt;
+              {{::item.name}}
+              &lt;span ng-if="item.itemName" class="checklist-item-detail smith-meta-label"&gt;{{::item.itemName}}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div ng-if="data.checklistItems.length == 0" class="smith-meta-label text-center"&gt;
+      ${No checklist items found for this stage.}
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS</span>
+          <pre>.smith-panel {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.smith-panel-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom: 2px solid #ba182e;
+  border-top: 3px solid #ffc845;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 15px;
+}
+
+.smith-panel-header .panel-title {
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.smith-panel-body {
+  padding: 15px;
+  color: #454545;
+}
+
+.smith-checklist-group {
+  margin-bottom: 0;
+}
+
+.smith-checklist-item {
+  background-color: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-left: 4px solid #ffc845;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  color: #454545;
+}
+
+.smith-checklist-item:last-child {
+  margin-bottom: 0;
+}
+
+.smith-check-complete {
+  color: #ba182e;
+}
+
+.smith-check-disabled {
+  color: #7f7f7f;
+}
+
+.smith-state-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8d1324;
+  background-color: #ffffff;
+  border: 1px solid #ffc845;
+  border-radius: 4px;
+}
+
+.smith-meta-label {
+  color: #7f7f7f;
+}</pre>
+        </div>
+      </article>
+
+      <!-- 4. [PTSN] Ticket Fields - Approval v2 -->
+      <article class="widget-card">
+        <div class="widget-card-header">
+          <h3>[PTSN] Ticket Fields - Approval v2</h3>
+          <span class="badge-rule">Generic Target Record Details</span>
+        </div>
+        <p>Resolves the record being approved via <code class="inline-code">document_id</code> (with fallback to <code class="inline-code">sysapproval</code>) and renders populated fields present on that table.</p>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+	data.sys_id = '';
+	data.table = '';
+	data.hasTargetDoc = false;
+	data.fields = [];
+
+	var approvalSysId = $sp.getParameter("sys_id") || options.record_id;
+	var approvalTable = $sp.getParameter("table") || options.record_table;
+
+	var grApproval = null;
+	if (approvalTable == 'sysapproval_approver' && approvalSysId) {
+		var appGr = new GlideRecord('sysapproval_approver');
+		if (appGr.get(approvalSysId)) {
+			grApproval = appGr;
+		}
+	} else {
+		var currentRec = $sp.getRecord();
+		if (currentRec &amp;&amp; currentRec.isValidRecord() &amp;&amp; currentRec.getTableName() == 'sysapproval_approver') {
+			grApproval = currentRec;
+		} else if (approvalSysId) {
+			var fallbackApp = new GlideRecord('sysapproval_approver');
+			if (fallbackApp.get(approvalSysId)) {
+				grApproval = fallbackApp;
+			}
+		}
+	}
+
+	if (!grApproval || !grApproval.isValidRecord()) {
+		return;
+	}
+
+	var targetGr = null;
+	if (!grApproval.document_id.nil()) {
+		var docRef = grApproval.document_id.getRefRecord();
+		if (docRef &amp;&amp; docRef.isValidRecord()) {
+			targetGr = docRef;
+		}
+	}
+	if (!targetGr && !grApproval.sysapproval.nil()) {
+		var sysAppRef = grApproval.sysapproval.getRefRecord();
+		if (sysAppRef &amp;&amp; sysAppRef.isValidRecord()) {
+			targetGr = sysAppRef;
+		}
+	}
+
+	if (!targetGr || !targetGr.isValidRecord() || !targetGr.canRead()) {
+		return;
+	}
+
+	data.sys_id = targetGr.getUniqueValue();
+	data.table = targetGr.getRecordClassName();
+	data.hasTargetDoc = true;
+
+	var fieldsToDisplay = [
+		{ name: 'number', label: "Number" },
+		{ name: 'short_description', label: "Short Description" },
+		{ name: 'state', label: "State" },
+		{ name: 'sys_created_on', label: "Created" },
+		{ name: 'sys_updated_on', label: "Updated" },
+		{ name: 'quantity', label: "Quantity" },
+		{ name: 'assignment_group', label: "Assignment Group" },
+		{ name: 'requested_for', label: "Requested For" },
+		{ name: 'opened_by', label: "Opened By" }
+	];
+
+	for (var i = 0; i &lt; fieldsToDisplay.length; i++) {
+		var fieldDef = fieldsToDisplay[i];
+		var fieldValue = '';
+		var fieldDisplayValue = '';
+		var fieldType = 'string';
+		var addField = false;
+
+		switch (fieldDef.name) {
+			case 'requested_for':
+				if (targetGr.isValidField('requested_for') && !targetGr.requested_for.nil()) {
+					fieldValue = targetGr.getValue('requested_for');
+					fieldDisplayValue = targetGr.getDisplayValue('requested_for');
+					addField = Boolean(fieldDisplayValue);
+				} else if (targetGr.isValidField('request') && !targetGr.request.nil()) {
+					var grRequest = targetGr.request.getRefRecord();
+					if (grRequest &amp;&amp; grRequest.isValidRecord() && grRequest.isValidField('requested_for') && !grRequest.requested_for.nil()) {
+						fieldValue = grRequest.getValue('requested_for');
+						fieldDisplayValue = grRequest.getDisplayValue('requested_for');
+						addField = Boolean(fieldDisplayValue);
+					}
+				}
+				break;
+
+			case 'sys_created_on':
+			case 'sys_updated_on':
+				if (targetGr.isValidField(fieldDef.name)) {
+					fieldValue = targetGr.getValue(fieldDef.name);
+					fieldDisplayValue = targetGr.getDisplayValue(fieldDef.name);
+					fieldType = 'glide_date_time';
+					addField = Boolean(fieldValue && fieldDisplayValue);
+				}
+				break;
+
+			default:
+				if (targetGr.isValidField(fieldDef.name)) {
+					fieldValue = targetGr.getValue(fieldDef.name);
+					fieldDisplayValue = targetGr.getDisplayValue(fieldDef.name);
+					var element = targetGr.getElement(fieldDef.name);
+					var ed = element ? element.getED() : null;
+					fieldType = ed ? ed.getInternalType() : 'string';
+
+					if (fieldType == 'string' && fieldValue && fieldValue.length &gt; 255) {
+						fieldType = 'multi_small';
+					}
+					addField = Boolean(fieldDisplayValue);
+				}
+				break;
+		}
+
+		if (addField) {
+			data.fields.push({
+				label: fieldDef.label,
+				value: fieldValue || '',
+				display_value: fieldDisplayValue || '',
+				type: fieldType
+			});
+		}
+	}
+})();</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div ng-if="data.hasTargetDoc && data.fields.length &gt; 0" class="panel smith-panel"&gt;
+    &lt;div class="panel-heading smith-panel-header"&gt;
+        &lt;h2 class="sr-only"&gt;${Ticket Details}&lt;/h2&gt;
+        &lt;span class="panel-title"&gt;${Ticket Details}&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="panel-body smith-panel-body"&gt;
+        &lt;dl class="ticket-fields smith-ticket-fields"&gt;
+            &lt;dt class="col-md-6 col-sm-12 col-xs-6 break-word smith-field-label"
+                ng-if="field.value && (field.type != 'decimal' || field.type == 'decimal' && field.value != 0)"
+                ng-repeat-start="field in data.fields"&gt;{{field.label}}&lt;/dt&gt;
+            &lt;dd class="col-md-6 col-sm-12 col-xs-6 break-word smith-field-value"
+                ng-repeat-end ng-switch="field.type"
+                ng-if="field.value && (field.type != 'decimal' || field.type == 'decimal' && field.value != 0)"&gt;
+                &lt;div ng-switch-when="glide_date_time" title="{{field.display_value}}"&gt;
+                    &lt;sn-time-ago timestamp="::field.value"&gt;&lt;/sn-time-ago&gt;
+                &lt;/div&gt;
+                &lt;div ng-switch-when="multi_small"&gt;&lt;pre class="multi-lines smith-pre"&gt;{{field.display_value}}&lt;/pre&gt;&lt;/div&gt;
+                &lt;div ng-switch-default&gt;&lt;span class="pre-wrap"&gt;{{field.display_value}}&lt;/span&gt;&lt;/div&gt;
+            &lt;/dd&gt;
+        &lt;/dl&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS</span>
+          <pre>.smith-panel {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.smith-panel-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom: 2px solid #ba182e;
+  border-top: 3px solid #ffc845;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 15px;
+}
+
+.smith-panel-header .panel-title {
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.smith-panel-body {
+  padding: 15px;
+  color: #454545;
+}
+
+.smith-field-label {
+  color: #000000;
+  font-weight: 600;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.smith-field-value {
+  color: #454545;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.smith-pre {
+  background-color: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  color: #454545;
+}</pre>
+        </div>
+      </article>
+
+      <!-- 5. [PTSN] Approval.RITM Variables -->
+      <article class="widget-card">
+        <div class="widget-card-header">
+          <h3>[PTSN] Approval.RITM Variables</h3>
+          <span class="badge-rule">Visible Only for sc_req_item Approvals</span>
+        </div>
+        <p>Renders variable summarizer output for Requested Item (<code class="inline-code">sc_req_item</code>) approvals while staying hidden for non-RITM records.</p>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+	data.isValid = false;
+	data.isRitmApproval = false;
+	data.items = [];
+	data.variableSummarizerWidget = null;
+
+	g_approval_form_request = true; // For approval summarizer ACLs
+
+	var gr = $sp.getRecord();
+	if (!gr || !gr.isValidRecord()) {
+		var approvalId = $sp.getParameter("sysparm_approval") || $sp.getParameter("approval_id") || $sp.getParameter("sys_id");
+		if (!approvalId) {
+			delete g_approval_form_request;
+			return;
+		}
+		var appGr = new GlideRecord("sysapproval_approver");
+		if (!appGr.get(approvalId)) {
+			delete g_approval_form_request;
+			return;
+		}
+		gr = appGr;
+	}
+
+	var ritmGr = getRitmBeingApproved(gr);
+	if (!ritmGr) {
+		delete g_approval_form_request;
+		return;
+	}
+
+	data.isValid = true;
+	data.isRitmApproval = true;
+
+	var ritmNumber = ritmGr.getValue("number") || "";
+	var ritmSysId = ritmGr.getUniqueValue();
+
+	var ritmItem = {
+		short_description: ritmGr.getDisplayValue("short_description"),
+		price: parseFloat(ritmGr.getValue("price")) &gt; 0 ? ritmGr.getDisplayValue("price") : "",
+		recurring_price: parseFloat(ritmGr.getValue("recurring_price")) &gt; 0 ? ritmGr.getDisplayValue("recurring_price") : "",
+		recurring_frequency: ritmGr.getDisplayValue("recurring_frequency"),
+		variables: null,
+		variableSummarizerWidget: null
+	};
+
+	ritmItem.variables = new GlobalServiceCatalogUtil().getVariablesForTask(ritmGr, true);
+	ritmItem.variableSummarizerWidget = $sp.getWidget("sc-variable-summarizer", {
+		variables: ritmItem.variables,
+		toggle: false,
+		task: ritmNumber
+	});
+
+	data.items.push(ritmItem);
+
+	data.variables = new GlobalServiceCatalogUtil().getVariablesForTask(ritmGr, true);
+	data.variableSummarizerWidget = $sp.getWidget("sc-variable-summarizer", {
+		variables: data.variables,
+		toggle: true,
+		task: ritmNumber
+	});
+
+	data.ritmSysId = ritmSysId;
+
+	function getRitmBeingApproved(approvalGr) {
+		if (!approvalGr || !approvalGr.isValidRecord()) {
+			return null;
+		}
+
+		if (approvalGr.getTableName() == "sc_req_item") {
+			return approvalGr.canRead() ? approvalGr : null;
+		}
+
+		if (approvalGr.getTableName() != "sysapproval_approver") {
+			return null;
+		}
+
+		var candidate = null;
+		if (!approvalGr.document_id.nil()) {
+			var docRef = approvalGr.document_id.getRefRecord();
+			if (docRef &amp;&amp; docRef.isValidRecord() && docRef.getTableName() == "sc_req_item") {
+				candidate = docRef;
+			}
+		}
+
+		if (!candidate && !approvalGr.sysapproval.nil()) {
+			var sysAppRef = approvalGr.sysapproval.getRefRecord();
+			if (sysAppRef &amp;&amp; sysAppRef.isValidRecord() && sysAppRef.getTableName() == "sc_req_item") {
+				candidate = sysAppRef;
+			}
+		}
+
+		return (candidate && candidate.canRead()) ? candidate : null;
+	}
+
+	delete g_approval_form_request;
+})();</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div ng-if="data.isValid && data.isRitmApproval" class="panel smith-panel"&gt;
+  &lt;div class="panel-heading smith-panel-header"&gt;
+    &lt;h2 class="panel-title"&gt;${Form Entries}&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="panel-body smith-panel-body"&gt;
+    &lt;div ng-if="data.items.length &gt; 0"&gt;
+      &lt;div ng-repeat="item in data.items"&gt;
+        &lt;h4 ng-if="data.items.length &gt; 1" class="smith-item-heading"&gt;
+          {{::item.short_description}}
+        &lt;/h4&gt;
+        &lt;div ng-if="item.price" class="smith-pricing-row"&gt;${Price}: {{::item.price}}
+          &lt;span ng-if="item.recurring_price"&gt;(${Recurring price}: {{::item.recurring_price}} {{::item.recurring_frequency}})&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;sp-widget ng-if="item.variableSummarizerWidget" widget="item.variableSummarizerWidget"&gt;&lt;/sp-widget&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;sp-widget ng-if="data.variableSummarizerWidget" widget="data.variableSummarizerWidget"&gt;&lt;/sp-widget&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS</span>
+          <pre>.smith-panel {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.smith-panel-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom: 2px solid #ba182e;
+  border-top: 3px solid #ffc845;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 15px;
+}
+
+.smith-panel-header .panel-title {
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.smith-panel-body {
+  padding: 15px;
+  color: #454545;
+}
+
+.smith-item-heading {
+  color: #000000;
+  font-weight: 700;
+}
+
+.smith-pricing-row {
+  margin-bottom: 10px;
+  color: #454545;
+  font-weight: 600;
+}</pre>
+        </div>
+      </article>
+
+      <!-- 6. [PTSN] Approval.ApproveBar -->
+      <article class="widget-card">
+        <div class="widget-card-header">
+          <h3>[PTSN] Approval.ApproveBar</h3>
+          <span class="badge-rule">Visible Across All Approval Types</span>
+        </div>
+        <p>Displays approval state, creation timestamp, and Approve/Reject actions for the assigned approver with live record watch updates.</p>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+	try {
+		data.isValid = false;
+		data.sys_id = "";
+		data.state = "";
+		data.state_display = "";
+		data.created = "";
+		data.isMine = false;
+		data.title = "Approval";
+
+		var gr = $sp.getRecord();
+		if (!gr || !gr.isValidRecord()) {
+			var approvalId = $sp.getParameter("sysparm_approval") || $sp.getParameter("approval_id") || $sp.getParameter("sys_id");
+			if (approvalId) {
+				var appGr = new GlideRecord("sysapproval_approver");
+				if (appGr.get(approvalId)) {
+					gr = appGr;
+				}
+			}
+		}
+
+		if (!gr || !gr.isValidRecord() || gr.getTableName() != "sysapproval_approver" || !gr.canRead()) {
+			return;
+		}
+
+		data.isValid = true;
+		data.sys_id = gr.getUniqueValue();
+
+		var currentUserID = String(gs.getUserID());
+		var recordApproverID = String(gr.getValue("approver") || "");
+		data.isMine = (currentUserID === recordApproverID);
+
+		var requestedOp = (input && input.op) ? String(input.op) : "";
+		if (requestedOp && data.isMine && (requestedOp === "approved" || requestedOp === "rejected")) {
+			var approvalGR = new GlideRecord("sysapproval_approver");
+			if (approvalGR.get(data.sys_id) && approvalGR.canWrite()) {
+				approvalGR.setValue("state", requestedOp);
+				if (approvalGR.update()) {
+					gr = approvalGR;
+				}
+			}
+		}
+		data.op = "";
+
+		data.state = String(gr.getValue("state") || "");
+		data.state_display = String(gr.getDisplayValue("state") || "");
+		data.created = String(gr.getDisplayValue("sys_created_on") || "");
+
+		var targetDisplay = "";
+		if (!gr.document_id.nil()) {
+			var docRef = gr.document_id.getRefRecord();
+			if (docRef && docRef.isValidRecord()) {
+				targetDisplay = docRef.getDisplayValue() || docRef.getValue("number") || docRef.getLabel();
+			}
+		}
+		if (!targetDisplay && !gr.sysapproval.nil()) {
+			var sysAppRef = gr.sysapproval.getRefRecord();
+			if (sysAppRef && sysAppRef.isValidRecord()) {
+				targetDisplay = sysAppRef.getDisplayValue() || sysAppRef.getValue("number") || sysAppRef.getLabel();
+			}
+		}
+		if (!targetDisplay) {
+			targetDisplay = String(gr.getDisplayValue("document_id") || gr.getDisplayValue("sysapproval") || "Record");
+		}
+
+		var prefix = (gr.isValidField("u_number") && !gr.u_number.nil()) ? gr.getDisplayValue("u_number") : "Approval";
+		data.title = prefix + " for " + targetDisplay;
+	} catch (e) {
+		data.isValid = false;
+		data.title = "Approval Error";
+		gs.error("[PTSN] Approval.ApproveBar error: " + e.message);
+	}
+})();</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Client Script</span>
+          <pre>function ($scope, spUtil, i18n) {
+	var c = this;
+
+	if (c.data && c.data.sys_id) {
+		spUtil.recordWatch($scope, "sysapproval_approver", "sys_id=" + c.data.sys_id, function() {
+			c.server.update();
+		});
+	}
+
+	c.action = function(state) {
+		if (!c.data || !c.data.isMine) {
+			return;
+		}
+		c.data.op = state;
+
+		c.server.update().then(function(response) {
+			if (response && response.state) {
+				var msg = (response.state === "approved")
+					? i18n.getMessage("Record Approved")
+					: i18n.getMessage("Record Rejected");
+				spUtil.addInfoMessage(msg);
+			}
+		});
+	};
+}</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div class="panel smith-panel"&gt;
+  &lt;div class="panel-heading smith-panel-header"&gt;
+    &lt;h4 class="panel-title"&gt;{{::data.title}}&lt;/h4&gt;
+  &lt;/div&gt;
+
+  &lt;div class="panel-body smith-panel-body"&gt;
+    &lt;div ng-if="data.isValid"&gt;
+      &lt;div class="m-b"&gt;
+        &lt;div&gt;&lt;strong&gt;${State}:&lt;/strong&gt; {{data.state_display}}&lt;/div&gt;
+        &lt;div ng-if="data.created"&gt;&lt;strong&gt;${Created}:&lt;/strong&gt; {{data.created}}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div ng-if="data.isMine && data.state == 'requested'" class="text-center m-t-lg"&gt;
+        &lt;button type="button"
+                ng-click="c.action('approved')"
+                class="btn btn-smith-primary btn-lg m-r-sm"
+                style="min-width: 120px;"&gt;${Approve}&lt;/button&gt;
+        &lt;button type="button"
+                ng-click="c.action('rejected')"
+                class="btn btn-smith-secondary btn-lg"
+                style="min-width: 120px;"&gt;${Reject}&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div ng-if="!data.isMine && data.state == 'requested'" class="alert smith-notice m-t"&gt;
+        &lt;strong&gt;${Notice}:&lt;/strong&gt; ${This item requires approval from the assigned approver.}
+      &lt;/div&gt;
+
+      &lt;div ng-if="data.state != 'requested'" class="alert smith-status-banner m-t"
+           ng-class="{'smith-status-approved': data.state == 'approved', 'smith-status-rejected': data.state == 'rejected'}"&gt;
+        &lt;strong&gt;${Status}:&lt;/strong&gt; ${This approval request has been} {{data.state_display}}.
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div ng-if="!data.isValid" class="alert smith-alert-critical"&gt;
+      &lt;strong&gt;${Error}:&lt;/strong&gt; ${Approval record not found or invalid.}
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS</span>
+          <pre>.smith-panel {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.smith-panel-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom: 2px solid #ba182e;
+  border-top: 3px solid #ffc845;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  padding: 15px;
+}
+
+.smith-panel-header .panel-title {
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.smith-panel-body {
+  padding: 15px;
+  color: #454545;
+}
+
+.btn-smith-primary {
+  background-color: #ba182e;
+  border-color: #ba182e;
+  color: #ffffff;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.btn-smith-primary:hover,
+.btn-smith-primary:focus {
+  background-color: #8d1324;
+  border-color: #8d1324;
+  color: #ffffff;
+}
+
+.btn-smith-secondary {
+  background-color: #ffffff;
+  border: 1px solid #ba182e;
+  color: #8d1324;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.btn-smith-secondary:hover,
+.btn-smith-secondary:focus {
+  background-color: #f7f7f7;
+  border-color: #8d1324;
+  color: #000000;
+}
+
+.smith-notice {
+  background-color: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-left: 4px solid #ffc845;
+  color: #454545;
+  border-radius: 6px;
+}
+
+.smith-status-banner {
+  background-color: #f7f7f7;
+  border: 1px solid #e6e6e6;
+  border-left: 4px solid #7f7f7f;
+  color: #000000;
+  border-radius: 6px;
+}
+
+.smith-status-approved {
+  border-left-color: #ba182e;
+}
+
+.smith-status-rejected,
+.smith-alert-critical {
+  background-color: #fdf2f4;
+  border: 1px solid #e6e6e6;
+  border-left: 4px solid #8d1324;
+  color: #000000;
+  border-radius: 6px;
+}</pre>
+        </div>
+      </article>
+    </section>
+
+    <section id="verification" class="bible-section">
+      <h2 class="section-heading">5. Deployment &amp; Testing Checklist</h2>
+      <ol>
+        <li><strong>Page Designer Cleanup:</strong> Add the cloned KB Article Approval Preview widget and the Merged ApproveLog widget to the Service Portal approval page, and remove the standalone <code class="inline-code">ApproveLog2</code> widget so only one activity stream panel appears.</li>
+        <li><strong>KB Creation &amp; Update Approval Test:</strong> Impersonate a non-back-end approver and open a pending <code class="inline-code">kb_knowledge</code> approval link. Verify the article body, workflow state tag, and attachments render without incrementing live reader view counts, and confirm RITM-only widgets stay hidden.</li>
+        <li><strong>RITM Approval Test:</strong> Open a pending <code class="inline-code">sc_req_item</code> approval link and verify Ticket Fields, RITM Checklist Items, RITM Variables, Merged ApproveLog, and ApproveBar render as expected, while the KB preview remains hidden.</li>
+        <li><strong>Approval Actions &amp; Brand Audit:</strong> Test approving and rejecting as the assigned approver, verify status updates and record watch behavior, and confirm Smith red (<code class="inline-code">#ba182e</code>), dark Smith red (<code class="inline-code">#8d1324</code>), Smith yellow (<code class="inline-code">#ffc845</code>), and <code class="inline-code">Source Sans 3</code> styling render cleanly across desktop and mobile viewports.</li>
+      </ol>
+
+      <div class="callout-warn">
+        <strong>Archive Note:</strong> Store this HTML file alongside your ServiceNow update set or application repository documentation so future maintainers have the exact server, client, template, and CSS definitions used for the Service Portal approval page.
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Project Bible - Archive Blueprint &bull; ServiceNow Service Portal Approval Page Documentation
+    </footer>
+  </div>
+</body>
+</html>

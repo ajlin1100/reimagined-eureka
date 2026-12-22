@@ -1,0 +1,61 @@
+<div class="panel panel-default assigned-agent-card smith-agent-card" ng-if="data.hasRecord">
+  <div class="panel-heading agent-header">
+    <span class="agent-heading-title">
+      <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+      Assigned Agent
+    </span>
+    <span class="agent-state-label"
+          ng-class="data.isAssigned && data.agent.active ? 'is-active' : 'is-inactive'">
+      <span class="presence-dot" aria-hidden="true"></span>
+      {{data.isAssigned && data.agent.active ? 'Active' : 'Inactive'}}
+    </span>
+  </div>
+
+  <div class="panel-body" ng-if="data.isAssigned">
+    <div class="agent-profile-row">
+      <div class="avatar-wrap">
+        <img ng-if="data.agent.photoUrl"
+             ng-src="{{data.agent.photoUrl}}"
+             alt="{{data.agent.name}}"
+             class="agent-avatar" />
+        <div ng-if="!data.agent.photoUrl" class="agent-avatar agent-initials">
+          {{data.agent.initials}}
+        </div>
+      </div>
+
+      <div class="agent-identity">
+        <h3 class="agent-name">{{data.agent.name}}</h3>
+        <div class="agent-title">{{data.agent.title}}</div>
+      </div>
+    </div>
+
+    <dl class="agent-meta" ng-if="data.agent.department || data.agent.location || data.agent.phone">
+      <div class="meta-item" ng-if="data.agent.department">
+        <dt>Department</dt>
+        <dd>{{data.agent.department}}</dd>
+      </div>
+      <div class="meta-item" ng-if="data.agent.location">
+        <dt>Location</dt>
+        <dd>{{data.agent.location}}</dd>
+      </div>
+      <div class="meta-item" ng-if="data.agent.phone">
+        <dt>Phone</dt>
+        <dd>{{data.agent.phone}}</dd>
+      </div>
+    </dl>
+
+    <div class="agent-actions">
+      <button type="button"
+              class="btn btn-smith-outline btn-sm"
+              ng-click="c.openUserProfile(data.agent.sysId)">
+        <i class="fa fa-id-card-o" aria-hidden="true"></i> View Profile
+      </button>
+    </div>
+  </div>
+
+  <div class="panel-body agent-unassigned" ng-if="!data.isAssigned">
+    <p class="no-margin">
+      No agent is assigned yet. Your request is in the queue and will be picked up shortly.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+(function runMailScript(/* GlideRecord */ current, /* TemplatePrinter */ template,
+/* Optional EmailOutbound */ email, /* Optional GlideRecord */ email_action,
+/* Optional GlideRecord */ event) {
+  var introduction = email_action.name == "Incident Resolved"
+    ? gs.getMessage('If you feel the issue is not resolved, please click the following link and reopen your incident')
+    : gs.getMessage('You can view all the details of the incident by following the link below');
+
+  template.print(
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" ' +
+    'style="width:100%;margin:0;border-collapse:collapse;font-family:&quot;Source Sans 3&quot;,Arial,Helvetica,sans-serif;">' +
+      '<tr>' +
+        '<td style="padding:0 0 12px;color:#454545;font-family:&quot;Source Sans 3&quot;,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;">' +
+          introduction + ':' +
+        '</td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td style="padding:0;">' +
+          '<a href="' + gs.getProperty('glide.servlet.uri') + 'sp?id=ticket&table=' + current.sys_class_name +
+          '&sys_id=' + current.sys_id + '" style="display:inline-block;padding:10px 18px;border:1px solid #8d1324;' +
+          'border-radius:4px;background-color:#ba182e;color:#ffffff;font-family:&quot;Source Sans 3&quot;,Arial,Helvetica,sans-serif;' +
+          'font-size:12pt;font-weight:700;line-height:1.25;text-decoration:none;">' +
+            gs.getMessage('Take me to the Incident') +
+          '</a>' +
+        '</td>' +
+      '</tr>' +
+    '</table>'
+  );
+})(current, template, email, email_action, event);

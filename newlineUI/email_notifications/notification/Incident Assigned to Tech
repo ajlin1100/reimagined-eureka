@@ -1,0 +1,60 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin: 0; padding: 0; background-color: #f7f7f7;">
+  <tr>
+    <td align="center" style="padding: 0;">
+      <table role="presentation" width="780" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 780px; border-collapse: collapse; background-color: #ffffff;">
+        <tr>
+          <td style="padding: 0; border-bottom: 3px solid #ffc845; background-color: #f7f7f7;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td width="6" style="width: 6px; background-color: #ba182e; font-size: 0; line-height: 0;">&nbsp;</td>
+                <td style="padding: 20px 24px; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                      <td width="82" valign="middle" style="width: 82px; padding: 0 18px 0 0;">
+                        <img src="umd-formal-seal.png" alt="University of Maryland seal" width="64" height="64" style="display: block; width: 64px; height: 64px; border: 0;">
+                      </td>
+                      <td valign="middle" style="padding: 0; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif;">
+                        <p style="margin: 0; color: #000000; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 20pt; font-weight: 700; line-height: 1.15;">The Office of Smith IT</p>
+                        <p style="margin: 4px 0 0; color: #454545; font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; font-style: italic; line-height: 1.4;">Robert H. Smith School of Business</p>
+                      </td>
+                      <td width="175" valign="middle" style="width: 175px; padding: 0 0 0 18px; border-left: 1px solid #e6e6e6; color: #454545; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.4; text-align: right;">
+                        <p style="margin: 0; color: #000000; font-weight: 700;">Van Munching Hall</p>
+                        <p style="margin: 0;">Suite 3520</p>
+                        <p style="margin: 0;">301-405-2269</p>
+                        <p style="margin: 0;"><a href="mailto:helpme@rhsmith.umd.edu" style="color: #ba182e; font-weight: 700; text-decoration: underline;">helpme@rhsmith.umd.edu</a></p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 28px 32px 32px; color: #454545; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.6;">
+            <p style="margin: 0 0 6px; color: #ba182e; font-size: 10pt; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase;">Incident assignment update</p>
+            <p style="margin: 0 0 20px; color: #000000; font-size: 20pt; font-weight: 700; line-height: 1.25;">Your request has been assigned</p>
+            <p style="margin: 0 0 14px;">Hello ${caller_id.first_name},</p>
+            <p style="margin: 0 0 18px;">Your request is currently in status "<strong style="color: #000000;">${state}</strong>", has been assigned to <strong style="color: #000000;">${assigned_to}</strong>, and will be responded to shortly. If you have any questions, concerns, or comments, please reply to this email.</p>
+
+            ${mail_script:incident.assigned_agent_card}
+
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin: 18px 0; border-collapse: collapse; background-color: #f7f7f7; border-top: 3px solid #ffc845; border-bottom: 2px solid #ba182e;">
+              <tr>
+                <td width="5" style="width: 5px; background-color: #ba182e; font-size: 0; line-height: 0;">&nbsp;</td>
+                <td style="padding: 14px 18px;">
+                  <p style="margin: 0 0 4px; color: #7f7f7f; font-size: 10pt; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3; text-transform: uppercase;">Ticket ${number}</p>
+                  <p style="margin: 0; color: #000000; font-size: 13pt; font-weight: 700; line-height: 1.4;">${short_description}</p>
+                </td>
+              </tr>
+            </table>
+
+            <p style="margin: 0 0 14px;">Thank you,</p>
+            <p style="margin: 0 0 20px; color: #454545;">${comments:2}</p>
+            ${mail_script:incident.sp-ticketform-enduser}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>

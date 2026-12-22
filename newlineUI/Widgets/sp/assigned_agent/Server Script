@@ -1,0 +1,54 @@
+(function() {
+  data.hasRecord = false;
+  data.isAssigned = false;
+  data.agent = null;
+  data.ticketNumber = '';
+
+  var table = $sp.getParameter('table') || input.table || 'task';
+  var sysId = $sp.getParameter('sys_id') || input.sys_id;
+
+  if (!sysId) {
+    return;
+  }
+
+  var gr = new GlideRecord(table);
+  if (!gr.isValid() || !gr.get(sysId) || !gr.canRead()) {
+    return;
+  }
+
+  data.hasRecord = true;
+  data.ticketNumber = gr.getDisplayValue('number') || '';
+
+  if (!gr.isValidField('assigned_to') || gr.assigned_to.nil()) {
+    return;
+  }
+
+  var userGr = gr.assigned_to.getRefRecord();
+  if (!userGr || !userGr.isValid() || !userGr.canRead()) {
+    return;
+  }
+
+  data.isAssigned = true;
+
+  var photoUrl = '';
+  var photoSysId = userGr.getValue('photo');
+  if (photoSysId) {
+    photoUrl = photoSysId + '.iix';
+  }
+
+  var fullName = userGr.getDisplayValue('name') || 'Assigned Agent';
+  var parts = fullName.trim().split(/\s+/);
+  var initials = (parts[0] ? parts[0][0] : '') + (parts.length > 1 ? parts[parts.length - 1][0] : '');
+
+  data.agent = {
+    sysId: userGr.getUniqueValue(),
+    name: fullName,
+    initials: initials.toUpperCase(),
+    title: userGr.getDisplayValue('title') || 'Support Specialist',
+    department: userGr.getDisplayValue('department') || '',
+    location: userGr.getDisplayValue('location') || '',
+    phone: userGr.getDisplayValue('phone') || '',
+    active: userGr.getValue('active') === '1',
+    photoUrl: photoUrl
+  };
+})();
