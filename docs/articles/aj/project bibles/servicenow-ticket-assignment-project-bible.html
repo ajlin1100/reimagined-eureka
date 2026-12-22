@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Bible: ServiceNow Ticket Assignment Identity &amp; Visibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --smith-red: #ba182e;
+      --dark-smith-red: #8d1324;
+      --smith-yellow: #ffc845;
+      --black: #000000;
+      --dark-gray: #454545;
+      --medium-gray: #7f7f7f;
+      --light-gray: #e6e6e6;
+      --lighter-gray: #f7f7f7;
+      --white: #ffffff;
+      --soft-tint: #fdf2f4;
+      --code-bg: #1f2328;
+      --code-text: #f6f8fa;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--dark-gray);
+      background-color: var(--lighter-gray);
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+    }
+
+    .doc-header {
+      background-color: var(--white);
+      border: 1px solid var(--light-gray);
+      border-top: 4px solid var(--smith-yellow);
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+
+    .supertitle {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--smith-red);
+      border-bottom: 2px solid var(--smith-red);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .doc-subtitle {
+      margin: 0 0 18px;
+      font-size: 17px;
+      color: var(--dark-gray);
+    }
+
+    .yellow-rule {
+      height: 3px;
+      width: 96px;
+      background-color: var(--smith-yellow);
+      border: 0;
+      margin: 0 0 18px;
+    }
+
+    .meta-banner {
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      border-left: 4px solid var(--smith-red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--black);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toc-nav {
+      background-color: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+    }
+
+    .toc-nav h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--black);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .toc-list a {
+      color: var(--smith-red);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus {
+      color: var(--dark-smith-red);
+    }
+
+    section.bible-section {
+      background-color: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--light-gray);
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 3px;
+      background-color: var(--smith-red);
+      margin-top: 8px;
+    }
+
+    h3.sub-heading {
+      margin: 22px 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    p { margin: 0 0 14px; color: var(--dark-gray); }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    a { color: var(--smith-red); font-weight: 700; text-decoration: underline; }
+    a:hover, a:focus { color: var(--dark-smith-red); }
+
+    code.inline-code {
+      font-family: "Source Code Pro", monospace;
+      font-size: 0.88em;
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      color: var(--dark-smith-red);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--light-gray);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--lighter-gray);
+      color: var(--black);
+      font-weight: 700;
+      border-bottom: 2px solid var(--smith-red);
+    }
+
+    tr:nth-child(even) td { background-color: #fcfcfc; }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid #cccccc;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .callout-note {
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      border-left: 4px solid var(--smith-yellow);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+
+    .callout-warn {
+      background-color: var(--soft-tint);
+      border: 1px solid var(--light-gray);
+      border-left: 4px solid var(--dark-smith-red);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      color: var(--black);
+    }
+
+    .component-card {
+      border: 1px solid var(--light-gray);
+      border-top: 3px solid var(--smith-yellow);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin: 18px 0 24px;
+      background-color: var(--white);
+    }
+
+    .component-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 2px solid var(--smith-red);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .component-card-header h3 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--black);
+    }
+
+    .badge-rule {
+      display: inline-block;
+      background-color: var(--lighter-gray);
+      color: var(--dark-smith-red);
+      border: 1px solid var(--smith-yellow);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .render-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 14px 0 8px;
+    }
+
+    .render-tile {
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      background-color: var(--lighter-gray);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .render-tile img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--light-gray);
+      background-color: var(--white);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .render-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin: 0;
+    }
+
+    .code-block-wrap {
+      margin: 14px 0 18px;
+    }
+
+    .code-block-label {
+      display: block;
+      background-color: var(--lighter-gray);
+      border: 1px solid var(--light-gray);
+      border-bottom: 0;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      padding: 6px 12px;
+      font-family: "Source Code Pro", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--black);
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--light-gray);
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+      overflow-x: auto;
+      font-family: "Source Code Pro", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .doc-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--medium-gray);
+      padding: 12px 0 8px;
+    }
+
+    @media print {
+      body { background-color: #ffffff; }
+      .page-shell { margin: 0; padding: 0; max-width: none; }
+      .toc-nav { display: none; }
+      .component-card-header { page-break-after: avoid; break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="doc-header">
+      <div class="supertitle">Project Bible - Archive Blueprint</div>
+      <h1>ServiceNow Ticket Assignment Identity &amp; Visibility</h1>
+      <p class="doc-subtitle">Technical specification, Robert H. Smith School of Business brand alignment, live Service Portal widget with <code>spUtil.recordWatch</code> updates, and branded Email Notification with mail script for assigned agent visibility.</p>
+      <hr class="yellow-rule" />
+      <div class="meta-banner">
+        <div class="meta-item">
+          <strong>Platform</strong>
+          ServiceNow Service Portal (<code class="inline-code">ticket</code>) &amp; Email Notifications
+        </div>
+        <div class="meta-item">
+          <strong>Core Deliverables</strong>
+          <code class="inline-code">assigned_agent_card</code> Widget &amp; <code class="inline-code">incident.assigned_agent_card</code> Mail Script
+        </div>
+        <div class="meta-item">
+          <strong>Visual Standard</strong>
+          Robert H. Smith School of Business Brand Tokens
+        </div>
+        <div class="meta-item">
+          <strong>Document Date</strong>
+          December 22, 2026
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc-nav" aria-label="Table of Contents">
+      <h2>Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#overview">1. Overview &amp; Scope</a></li>
+        <li><a href="#branding">2. Brand Alignment &amp; Visual Variations</a></li>
+        <li><a href="#portal-widget">3. Service Portal Widget Codebase</a></li>
+        <li><a href="#email-notification">4. Email Notification &amp; Mail Script</a></li>
+        <li><a href="#verification">5. Hardening, Testing &amp; Rollout Checklist</a></li>
+      </ul>
+    </nav>
+
+    <section id="overview" class="bible-section">
+      <h2 class="section-heading">1. Overview &amp; Scope</h2>
+      <p>To increase requester visibility and agent identification on tickets, this project introduces two coordinated surfaces that query the <code class="inline-code">assigned_to</code> user profile (<code class="inline-code">sys_user</code>) and display agent identity details without a standalone <em>Send Email</em> button.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Target Surface</th>
+            <th>Key Capabilities &amp; Design Decisions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Assigned Agent Card</strong> (<code class="inline-code">assigned_agent_card</code>)</td>
+            <td>Service Portal <code class="inline-code">ticket</code> page</td>
+            <td>Resolves record from URL/input params, reads <code class="inline-code">assigned_to</code> with <code class="inline-code">canRead()</code> guards, renders avatar/initials, presence indicator, metadata, <em>View Profile</em> action, unassigned fallback, and debounced <code class="inline-code">spUtil.recordWatch</code> live updates.</td>
+          </tr>
+          <tr>
+            <td><strong>Incident Assigned to Tech</strong> (Email Template)</td>
+            <td>Outbound Email Notification</td>
+            <td>Table-based Smith IT header with UMD seal slot, assignment summary, <code class="inline-code">${mail_script:incident.assigned_agent_card}</code> block, ticket callout box, comments, and end-user script.</td>
+          </tr>
+          <tr>
+            <td><strong>Assigned Agent Mail Script</strong> (<code class="inline-code">incident.assigned_agent_card</code>)</td>
+            <td>Email Notification Script</td>
+            <td>Queries <code class="inline-code">current.assigned_to</code> for Name, Title, Department, Location, Phone, and avatar/initials fallback; intentionally omits agent availability/status badges.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="branding" class="bible-section">
+      <h2 class="section-heading">2. Brand Alignment &amp; Visual Variations</h2>
+      <p>Both surfaces align with Robert H. Smith School of Business brand standards—pairing crimson (<code class="inline-code">#ba182e</code> / <code class="inline-code">#8d1324</code>) and gold (<code class="inline-code">#ffc845</code>) accents with restrained neutrals, <code class="inline-code">Source Sans 3</code> typography (with email-safe fallbacks), flat borders, and non-color text indicators.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Token / Rule</th>
+            <th>Value / Specification</th>
+            <th>Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="swatch" style="background:#ba182e;"></span><strong>Smith Red</strong></td>
+            <td><code class="inline-code">#ba182e</code></td>
+            <td>Header bottom rules, left accent bars, avatar borders, and primary brand accents.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#8d1324;"></span><strong>Dark Smith Red</strong></td>
+            <td><code class="inline-code">#8d1324</code></td>
+            <td>Hover/focus states, monogram initials, active state labels, and <code class="inline-code">mailto:</code> links.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#ffc845;"></span><strong>Smith Yellow</strong></td>
+            <td><code class="inline-code">#ffc845</code></td>
+            <td>Top header rules, notice left borders, and supporting accent trim.</td>
+          </tr>
+          <tr>
+            <td><span class="swatch" style="background:#000000;"></span><strong>Black &amp; Neutrals</strong></td>
+            <td><code class="inline-code">#000000</code>, <code class="inline-code">#454545</code>, <code class="inline-code">#7f7f7f</code>, <code class="inline-code">#e6e6e6</code>, <code class="inline-code">#f7f7f7</code></td>
+            <td>High-contrast headings, body text, metadata labels, borders, and quiet surfaces.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="render-grid">
+        <div class="render-tile">
+          <img src="watermarked_img_7158348507089663813.jpg" alt="Active assigned agent widget render for Sarah Jenkins" />
+          <p class="render-caption">Active Agent + Photo Headshot</p>
+        </div>
+        <div class="render-tile">
+          <img src="watermarked_img_9424291919291359406.jpg" alt="Inactive assigned agent widget render for Marcus Kim with MK initials" />
+          <p class="render-caption">Inactive Agent + Initials Fallback</p>
+        </div>
+        <div class="render-tile">
+          <img src="watermarked_img_6465913674886602996.jpg" alt="Unassigned ticket queue fallback widget render" />
+          <p class="render-caption">Unassigned Queue Fallback State</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portal-widget" class="bible-section">
+      <h2 class="section-heading">3. Service Portal Widget Codebase</h2>
+
+      <article class="component-card">
+        <div class="component-card-header">
+          <h3>Assigned Agent Card (<code class="inline-code">assigned_agent_card</code>)</h3>
+          <span class="badge-rule">Service Portal Ticket Page</span>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Server Script</span>
+          <pre>(function() {
+  data.hasRecord = false;
+  data.isAssigned = false;
+  data.agent = null;
+  data.ticketNumber = '';
+
+  var table = (input &amp;&amp; input.table) || $sp.getParameter('table') || 'task';
+  var sysId = (input &amp;&amp; input.sys_id) || $sp.getParameter('sys_id');
+
+  data.table = table;
+  data.sysId = sysId || '';
+
+  if (!sysId) {
+    return;
+  }
+
+  var gr = new GlideRecord(table);
+  if (!gr.isValid() || !gr.get(sysId) || !gr.canRead()) {
+    return;
+  }
+
+  data.hasRecord = true;
+  data.ticketNumber = gr.getDisplayValue('number') || '';
+
+  if (!gr.isValidField('assigned_to') || gr.assigned_to.nil()) {
+    return;
+  }
+
+  var userGr = gr.assigned_to.getRefRecord();
+  if (!userGr || !userGr.isValid() || !userGr.canRead()) {
+    return;
+  }
+
+  data.isAssigned = true;
+
+  var photoUrl = '';
+  var photoSysId = userGr.getValue('photo');
+  if (photoSysId) {
+    photoUrl = photoSysId + '.iix';
+  }
+
+  var fullName = userGr.getDisplayValue('name') || 'Assigned Agent';
+  var parts = fullName.trim().split(/\s+/);
+  var initials = (parts[0] ? parts[0][0] : '') + (parts.length &gt; 1 ? parts[parts.length - 1][0] : '');
+
+  data.agent = {
+    sysId: userGr.getUniqueValue(),
+    name: fullName,
+    initials: initials.toUpperCase(),
+    title: userGr.getDisplayValue('title') || 'Support Specialist',
+    department: userGr.getDisplayValue('department') || '',
+    location: userGr.getDisplayValue('location') || '',
+    phone: userGr.getDisplayValue('phone') || '',
+    active: userGr.getValue('active') === '1',
+    photoUrl: photoUrl
+  };
+})();</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">HTML Template</span>
+          <pre>&lt;div class="panel panel-default assigned-agent-card smith-agent-card" ng-if="data.hasRecord"&gt;
+  &lt;div class="panel-heading agent-header"&gt;
+    &lt;span class="agent-heading-title"&gt;
+      &lt;i class="fa fa-user-circle-o" aria-hidden="true"&gt;&lt;/i&gt;
+      Assigned Agent
+    &lt;/span&gt;
+    &lt;span class="agent-state-label"
+          ng-class="data.isAssigned &amp;&amp; data.agent.active ? 'is-active' : 'is-inactive'"&gt;
+      &lt;span class="presence-dot" aria-hidden="true"&gt;&lt;/span&gt;
+      {{data.isAssigned &amp;&amp; data.agent.active ? 'Active' : 'Inactive'}}
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="panel-body" ng-if="data.isAssigned"&gt;
+    &lt;div class="agent-profile-row"&gt;
+      &lt;div class="avatar-wrap"&gt;
+        &lt;img ng-if="data.agent.photoUrl"
+             ng-src="{{data.agent.photoUrl}}"
+             alt="{{data.agent.name}}"
+             class="agent-avatar" /&gt;
+        &lt;div ng-if="!data.agent.photoUrl" class="agent-avatar agent-initials"&gt;
+          {{data.agent.initials}}
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="agent-identity"&gt;
+        &lt;h3 class="agent-name"&gt;{{data.agent.name}}&lt;/h3&gt;
+        &lt;div class="agent-title"&gt;{{data.agent.title}}&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;dl class="agent-meta" ng-if="data.agent.department || data.agent.location || data.agent.phone"&gt;
+      &lt;div class="meta-item" ng-if="data.agent.department"&gt;
+        &lt;dt&gt;Department&lt;/dt&gt;
+        &lt;dd&gt;{{data.agent.department}}&lt;/dd&gt;
+      &lt;/div&gt;
+      &lt;div class="meta-item" ng-if="data.agent.location"&gt;
+        &lt;dt&gt;Location&lt;/dt&gt;
+        &lt;dd&gt;{{data.agent.location}}&lt;/dd&gt;
+      &lt;/div&gt;
+      &lt;div class="meta-item" ng-if="data.agent.phone"&gt;
+        &lt;dt&gt;Phone&lt;/dt&gt;
+        &lt;dd&gt;{{data.agent.phone}}&lt;/dd&gt;
+      &lt;/div&gt;
+    &lt;/dl&gt;
+
+    &lt;div class="agent-actions"&gt;
+      &lt;button type="button"
+              class="btn btn-smith-outline btn-sm"
+              ng-click="c.openUserProfile(data.agent.sysId)"&gt;
+        &lt;i class="fa fa-id-card-o" aria-hidden="true"&gt;&lt;/i&gt; View Profile
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="panel-body agent-unassigned" ng-if="!data.isAssigned"&gt;
+    &lt;p class="no-margin"&gt;
+      No agent is assigned yet. Your request is in the queue and will be picked up shortly.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Client Controller (Live Record Watch + Debounced Refresh)</span>
+          <pre>api.controller = function($scope, $window, $timeout, spUtil) {
+  var c = this;
+  var refreshTimer = null;
+  var userWatcher = null;
+
+  function scheduleRefresh() {
+    if (refreshTimer) {
+      $timeout.cancel(refreshTimer);
+    }
+    refreshTimer = $timeout(function() {
+      c.server.update().then(function() {
+        bindUserWatcher();
+      });
+    }, 300);
+  }
+
+  function bindUserWatcher() {
+    if (typeof userWatcher === 'function') {
+      userWatcher();
+      userWatcher = null;
+    }
+    if (c.data &amp;&amp; c.data.isAssigned &amp;&amp; c.data.agent &amp;&amp; c.data.agent.sysId) {
+      userWatcher = spUtil.recordWatch(
+        $scope,
+        'sys_user',
+        'sys_id=' + c.data.agent.sysId,
+        scheduleRefresh
+      );
+    }
+  }
+
+  if (c.data &amp;&amp; c.data.hasRecord &amp;&amp; c.data.table &amp;&amp; c.data.sysId) {
+    spUtil.recordWatch(
+      $scope,
+      c.data.table,
+      'sys_id=' + c.data.sysId,
+      scheduleRefresh
+    );
+    bindUserWatcher();
+  }
+
+  c.refresh = function() {
+    scheduleRefresh();
+  };
+
+  c.openUserProfile = function(userSysId) {
+    if (!userSysId) {
+      return;
+    }
+    var url = '?id=user_profile&amp;sys_id=' + encodeURIComponent(userSysId);
+    $window.location.href = url;
+  };
+
+  $scope.$on('$destroy', function() {
+    if (refreshTimer) {
+      $timeout.cancel(refreshTimer);
+    }
+    if (typeof userWatcher === 'function') {
+      userWatcher();
+    }
+  });
+};</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">CSS / SCSS</span>
+          <pre>.smith-agent-card.assigned-agent-card {
+  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  box-shadow: none;
+
+  .agent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border-top: 3px solid #ffc845;
+    border-bottom: 2px solid #ba182e;
+    border-radius: 8px 8px 0 0;
+    padding: 13px 18px;
+
+    .agent-heading-title {
+      font-weight: 700;
+      color: #000000;
+      font-size: 15px;
+
+      i { margin-right: 6px; color: #ba182e; }
+    }
+
+    .agent-state-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #f7f7f7;
+      border: 1px solid #e6e6e6;
+      color: #454545;
+
+      .presence-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #7f7f7f;
+      }
+
+      &amp;.is-active {
+        color: #8d1324;
+        border-color: #ffc845;
+        .presence-dot { background-color: #ba182e; }
+      }
+    }
+  }
+
+  .agent-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .avatar-wrap {
+    flex-shrink: 0;
+    .agent-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ba182e;
+    }
+    .agent-initials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f7f7f7;
+      color: #8d1324;
+      border: 2px solid #ba182e;
+      font-weight: 700;
+      font-size: 20px;
+    }
+  }
+
+  .agent-name { margin: 0 0 3px; font-size: 18px; font-weight: 700; color: #000000; }
+  .agent-title { font-size: 13px; color: #454545; }
+
+  .agent-meta {
+    margin: 0 0 14px;
+    padding-top: 10px;
+    border-top: 1px solid #e6e6e6;
+    font-size: 13px;
+    .meta-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+      dt { color: #454545; font-weight: 700; min-width: 82px; }
+      dd { margin: 0; color: #000000; }
+    }
+  }
+
+  .btn-smith-outline {
+    background-color: #ffffff;
+    border: 1px solid #ba182e;
+    color: #8d1324;
+    border-radius: 6px;
+    font-weight: 600;
+    &amp;:hover, &amp;:focus {
+      background-color: #8d1324;
+      border-color: #8d1324;
+      color: #ffffff;
+    }
+  }
+
+  .agent-unassigned {
+    color: #454545;
+    background-color: #f7f7f7;
+    border-radius: 0 0 8px 8px;
+  }
+}</pre>
+        </div>
+      </article>
+    </section>
+
+    <section id="email-notification" class="bible-section">
+      <h2 class="section-heading">4. Email Notification &amp; Mail Script</h2>
+
+      <article class="component-card">
+        <div class="component-card-header">
+          <h3>Notification Email Script (<code class="inline-code">incident.assigned_agent_card</code>)</h3>
+          <span class="badge-rule">Status / Availability Removed</span>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Notification Email Script</span>
+          <pre>(function runMailScript(current, template, email, email_action, event) {
+  if (!current || current.assigned_to.nil()) {
+    template.print(
+      '&lt;table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:14px 0;border:1px solid #e6e6e6;border-top:3px solid #ffc845;border-bottom:2px solid #ba182e;background-color:#f7f7f7;font-family:Arial,Helvetica,sans-serif;"&gt;' +
+        '&lt;tr&gt;&lt;td style="padding:14px 16px;color:#454545;font-size:13px;"&gt;' +
+          '&lt;strong style="color:#000000;"&gt;Assigned Agent:&lt;/strong&gt; No agent is assigned yet. Your request is in the queue and will be picked up shortly.' +
+        '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;/table&gt;'
+    );
+    return;
+  }
+
+  var userGr = current.assigned_to.getRefRecord();
+  if (!userGr || !userGr.isValid() || !userGr.canRead()) {
+    return;
+  }
+
+  var name = gs.nil(userGr.getDisplayValue('name')) ? 'Assigned Agent' : userGr.getDisplayValue('name');
+  var title = gs.nil(userGr.getDisplayValue('title')) ? 'Support Specialist' : userGr.getDisplayValue('title');
+  var dept = userGr.getDisplayValue('department') || '';
+  var loc = userGr.getDisplayValue('location') || '';
+  var phone = userGr.getDisplayValue('phone') || '';
+
+  var parts = name.trim().split(/\s+/);
+  var initials = ((parts[0] ? parts[0][0] : '') + (parts.length &gt; 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+
+  var photoSysId = userGr.getValue('photo');
+  var baseUrl = gs.getProperty('glide.servlet.uri') || '';
+  var avatarHtml = '';
+
+  if (photoSysId &amp;&amp; baseUrl) {
+    avatarHtml = '&lt;img src="' + baseUrl + photoSysId + '.iix" alt="' + name + '" width="56" height="56" style="display:block;width:56px;height:56px;border-radius:50%;border:2px solid #ba182e;object-fit:cover;" /&gt;';
+  } else {
+    avatarHtml =
+      '&lt;div style="width:56px;height:56px;line-height:56px;text-align:center;border-radius:50%;background-color:#f7f7f7;border:2px solid #ba182e;color:#8d1324;font-weight:700;font-size:18px;font-family:Arial,Helvetica,sans-serif;"&gt;' +
+        initials +
+      '&lt;/div&gt;';
+  }
+
+  var metaRows = '';
+  if (dept) {
+    metaRows += '&lt;tr&gt;&lt;td style="padding:2px 8px 2px 0;color:#454545;font-weight:700;font-size:12px;"&gt;Department&lt;/td&gt;&lt;td style="padding:2px 0;color:#000000;font-size:12px;"&gt;' + dept + '&lt;/td&gt;&lt;/tr&gt;';
+  }
+  if (loc) {
+    metaRows += '&lt;tr&gt;&lt;td style="padding:2px 8px 2px 0;color:#454545;font-weight:700;font-size:12px;"&gt;Location&lt;/td&gt;&lt;td style="padding:2px 0;color:#000000;font-size:12px;"&gt;' + loc + '&lt;/td&gt;&lt;/tr&gt;';
+  }
+  if (phone) {
+    metaRows += '&lt;tr&gt;&lt;td style="padding:2px 8px 2px 0;color:#454545;font-weight:700;font-size:12px;"&gt;Phone&lt;/td&gt;&lt;td style="padding:2px 0;color:#000000;font-size:12px;"&gt;' + phone + '&lt;/td&gt;&lt;/tr&gt;';
+  }
+
+  var html =
+    '&lt;table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:14px 0;border:1px solid #e6e6e6;border-top:3px solid #ffc845;border-bottom:2px solid #ba182e;background-color:#ffffff;font-family:Arial,Helvetica,sans-serif;"&gt;' +
+      '&lt;tr&gt;' +
+        '&lt;td style="padding:10px 16px;border-bottom:1px solid #e6e6e6;font-size:13px;font-weight:700;color:#000000;"&gt;' +
+          'Assigned Agent' +
+        '&lt;/td&gt;' +
+      '&lt;/tr&gt;' +
+      '&lt;tr&gt;' +
+        '&lt;td style="padding:14px 16px;"&gt;' +
+          '&lt;table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"&gt;' +
+            '&lt;tr&gt;' +
+              '&lt;td width="70" valign="top" style="padding-right:12px;"&gt;' + avatarHtml + '&lt;/td&gt;' +
+              '&lt;td valign="top"&gt;' +
+                '&lt;div style="font-size:16px;font-weight:700;color:#000000;line-height:1.25;"&gt;' + name + '&lt;/div&gt;' +
+                '&lt;div style="font-size:13px;color:#454545;margin:2px 0 8px;"&gt;' + title + '&lt;/div&gt;' +
+                (metaRows ? '&lt;table role="presentation" cellpadding="0" cellspacing="0" border="0"&gt;' + metaRows + '&lt;/table&gt;' : '') +
+              '&lt;/td&gt;' +
+            '&lt;/tr&gt;' +
+          '&lt;/table&gt;' +
+        '&lt;/td&gt;' +
+      '&lt;/tr&gt;' +
+    '&lt;/table&gt;';
+
+  template.print(html);
+})(current, template, email, email_action, event);</pre>
+        </div>
+
+        <div class="code-block-wrap">
+          <span class="code-block-label">Incident Assigned to Tech — Message HTML</span>
+          <pre>&lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin: 0; padding: 0; background-color: #f7f7f7;"&gt;
+  &lt;tr&gt;
+    &lt;td align="center" style="padding: 0;"&gt;
+      &lt;table role="presentation" width="780" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 780px; border-collapse: collapse; background-color: #ffffff; border: 1px solid #e6e6e6;"&gt;
+        &lt;tr&gt;
+          &lt;td style="padding: 0; border-bottom: 3px solid #ffc845; background-color: #f7f7f7;"&gt;
+            &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;"&gt;
+              &lt;tr&gt;
+                &lt;td width="6" style="width: 6px; background-color: #ba182e; font-size: 0; line-height: 0;"&gt;&amp;nbsp;&lt;/td&gt;
+                &lt;td style="padding: 20px 24px; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif;"&gt;
+                  &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;"&gt;
+                    &lt;tr&gt;
+                      &lt;td width="82" valign="middle" style="width: 82px; padding: 0 18px 0 0;"&gt;
+                        &lt;!-- Replace with a ServiceNow-accessible image URL before deploying --&gt;
+                        &lt;img src="umd-formal-seal.png" alt="University of Maryland seal" width="64" height="64" style="display: block; width: 64px; height: 64px; border: 0;"&gt;
+                      &lt;/td&gt;
+                      &lt;td valign="middle" style="padding: 0; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif;"&gt;
+                        &lt;p style="margin: 0; color: #000000; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 20pt; font-weight: 700; line-height: 1.15;"&gt;The Office of Smith IT&lt;/p&gt;
+                        &lt;p style="margin: 4px 0 0; color: #454545; font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; font-style: italic; line-height: 1.4;"&gt;Robert H. Smith School of Business&lt;/p&gt;
+                      &lt;/td&gt;
+                      &lt;td width="185" valign="middle" style="width: 185px; padding: 0 0 0 18px; border-left: 1px solid #e6e6e6; color: #454545; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.4; text-align: right;"&gt;
+                        &lt;p style="margin: 0; color: #000000; font-weight: 700;"&gt;Van Munching Hall&lt;/p&gt;
+                        &lt;p style="margin: 0;"&gt;Suite 3520&lt;/p&gt;
+                        &lt;p style="margin: 0;"&gt;301-405-2269&lt;/p&gt;
+                        &lt;p style="margin: 0;"&gt;&lt;a href="mailto:helpme@rhsmith.umd.edu" style="color: #8d1324; font-weight: 700; text-decoration: underline;"&gt;helpme@rhsmith.umd.edu&lt;/a&gt;&lt;/p&gt;
+                      &lt;/td&gt;
+                    &lt;/tr&gt;
+                  &lt;/table&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/table&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td style="padding: 28px 32px 32px; color: #454545; font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.6;"&gt;
+            &lt;p style="margin: 0 0 6px; color: #ba182e; font-size: 10pt; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase;"&gt;Incident assignment update&lt;/p&gt;
+            &lt;p style="margin: 0 0 20px; color: #000000; font-size: 20pt; font-weight: 700; line-height: 1.25;"&gt;Your request has been assigned&lt;/p&gt;
+            &lt;p style="margin: 0 0 14px;"&gt;Hello ${caller_id.first_name},&lt;/p&gt;
+            &lt;p style="margin: 0 0 18px;"&gt;Your request is currently in status "&lt;strong style="color: #000000;"&gt;${state}&lt;/strong&gt;", has been assigned to &lt;strong style="color: #000000;"&gt;${assigned_to}&lt;/strong&gt;, and will be responded to shortly. If you have any questions, concerns, or comments, please reply to this email.&lt;/p&gt;
+
+            ${mail_script:incident.assigned_agent_card}
+
+            &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin: 18px 0; border-collapse: collapse; background-color: #f7f7f7; border-top: 3px solid #ffc845; border-bottom: 2px solid #ba182e;"&gt;
+              &lt;tr&gt;
+                &lt;td width="5" style="width: 5px; background-color: #ba182e; font-size: 0; line-height: 0;"&gt;&amp;nbsp;&lt;/td&gt;
+                &lt;td style="padding: 14px 18px;"&gt;
+                  &lt;p style="margin: 0 0 4px; color: #454545; font-size: 10pt; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3; text-transform: uppercase;"&gt;Ticket ${number}&lt;/p&gt;
+                  &lt;p style="margin: 0; color: #000000; font-size: 13pt; font-weight: 700; line-height: 1.4;"&gt;${short_description}&lt;/p&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/table&gt;
+
+            &lt;p style="margin: 0 0 14px;"&gt;Thank you,&lt;/p&gt;
+            &lt;p style="margin: 0 0 20px; color: #454545;"&gt;${comments:2}&lt;/p&gt;
+            ${mail_script:incident.sp-ticketform-enduser}
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+        </div>
+      </article>
+    </section>
+
+    <section id="verification" class="bible-section">
+      <h2 class="section-heading">5. Hardening, Testing &amp; Rollout Checklist</h2>
+      <div class="callout-note">
+        <strong>Recommended Hardening Before Production:</strong> Escape <code class="inline-code">name</code>, <code class="inline-code">title</code>, <code class="inline-code">dept</code>, <code class="inline-code">loc</code>, and <code class="inline-code">phone</code> with <code class="inline-code">gs.xmlEscape()</code> inside <code class="inline-code">incident.assigned_agent_card</code>, and replace <code class="inline-code">umd-formal-seal.png</code> with a ServiceNow-accessible image URL.
+      </div>
+      <ol>
+        <li><strong>ACL &amp; End-User Impersonation:</strong> Verify non-ITIL requesters can read <code class="inline-code">sys_user</code> identity fields and <code class="inline-code">sys_attachment</code> photos without exposing restricted attributes.</li>
+        <li><strong>Portal Watcher &amp; Layout Check:</strong> Confirm <code class="inline-code">assigned_agent_card</code> updates in place on <code class="inline-code">assigned_to</code> changes and leaves no empty wrapper chrome when <code class="inline-code">data.hasRecord</code> is false.</li>
+        <li><strong>Email Client Rendering:</strong> Send test notifications to Outlook, Gmail, and mobile clients to verify the seal asset, contact column width, initials fallback, and absence of availability badges.</li>
+        <li><strong>Update Set Packaging:</strong> Bundle the widget, mail script, notification update, and runbook in a named Update Set following your release governance standards.</li>
+      </ol>
+      <div class="callout-warn">
+        <strong>Archive Note:</strong> Keep this HTML project bible alongside your Update Set export for auditability and future handoffs.
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Project Bible - Archive Blueprint &bull; ServiceNow Ticket Assignment Identity &amp; Visibility
+    </footer>
+  </div>
+</body>
+</html>
